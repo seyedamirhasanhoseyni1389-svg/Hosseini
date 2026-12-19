@@ -380,6 +380,14 @@ img, svg { max-width: 100%; height: auto; }
   word-break: break-word; overflow-wrap: anywhere;
 }
 .rank-preview span { text-shadow: 2px 2px 0 rgba(0,0,0,0.6); }
+.rank-code {
+  direction: ltr; text-align: left; font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.78rem; color: var(--muted); word-break: break-all; overflow-wrap: anywhere;
+  border-top: 1px dashed var(--card-border-soft); padding-top: 8px; cursor: text;
+  user-select: all; -webkit-user-select: all;
+}
+.rank-code:hover { color: var(--accent-2); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---------- toast ---------- */
 #toast-root { position: fixed; bottom: 24px; inset-inline-start: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }

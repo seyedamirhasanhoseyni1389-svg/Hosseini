@@ -20,6 +20,12 @@
 مرورگرها fetch('data.json') را در حالت file:// مسدود می‌کنند. سایت باید
 روی HTTP/HTTPS سرو شود — روی GitHub Pages همینطور است.
 
+نکته‌ی بروزرسانی: بعد از آپلود فایل‌های جدید، صفحه را با Ctrl+F5
+(هارد رفرش) باز کنید تا نسخه‌ی کش‌شده‌ی قبلی جاوااسکریپت/استایل لود
+نشود. نسخه‌ی فایل‌ها با پارامتر ‎?v=2‎ در HTML کنترل می‌شود. رنک‌های
+IRMC مستقیماً داخل ranks.html ذخیره شده‌اند (window.VOID_RANKS)؛ پس
+حتی با data.json ناقص یا قدیمی هم هر ۲۴ رنک نمایش داده می‌شوند.
+
 فایل‌ها:
 - index.html        صفحه‌ی اصلی (خانه / درباره / سازنده)
 - fonts.html        فونت‌ساز یونیکد (۵۲ استایل)
@@ -49,5 +55,11 @@ GitHub Pages:
 Note: do not open the pages by double-clicking them from disk (file://);
 browsers block fetch('data.json') on the file protocol. The site must be
 served over HTTP/HTTPS — which is exactly what GitHub Pages does.
+
+Update note: after uploading new files, hard-refresh with Ctrl+F5 so the
+browser does not reuse its cached copy of the old JS/CSS. File versions
+are controlled with the ‎?v=2‎ query string in the HTML. The IRMC ranks
+are embedded directly inside ranks.html (window.VOID_RANKS), so all 24
+ranks render even if data.json is stale or partially broken.
 
 © VOID — Created by AmirHassan Hosseini

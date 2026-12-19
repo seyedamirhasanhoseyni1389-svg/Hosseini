@@ -320,10 +320,18 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json', { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '2'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
+        // ranks.html is fully self-contained (embedded ranks + strings): it still works
+        // without data.json — e.g. when opened via file:// or with a broken upload.
+        var page = document.body.getAttribute('data-page');
+        if (page === 'ranks' && window.VOID_RANKS && window.VOID_RANKS.length) {
+          DATA = null;
+          init();
+          return;
+        }
         document.body.insertAdjacentHTML('beforeend',
           '<div class="fatal"><div><h2>VOID</h2><p>data.json could not be loaded.<br>Open this site over HTTP (GitHub Pages or a local server) &mdash; browsers block fetch() when index.html is opened directly from the file system.</p></div></div>');
       });
@@ -337,8 +345,13 @@
 
     /* ---- i18n ---- */
     function t(path) {
-      var o = DATA && DATA[lang], parts = path.split('.');
+      var parts = path.split('.');
+      var o = DATA && DATA[lang];
       for (var i = 0; i < parts.length; i++) { if (o == null) break; o = o[parts[i]]; }
+      if (o !== undefined && o !== null) return o;
+      // fallback: ranks.html embeds its own strings so it works even without data.json
+      o = window.VOID_FALLBACK_I18N && window.VOID_FALLBACK_I18N[lang];
+      for (var j = 0; j < parts.length; j++) { if (o == null) break; o = o[parts[j]]; }
       return o === undefined || o === null ? path : o;
     }
     function applyI18n() {
@@ -679,7 +692,14 @@
 
     /* ================= RANKS PAGE ================= */
     function rankCode(r, uname) {
-      return uname ? r.code.replace(/Name/g, uname) : r.code;
+      // split/join instead of replace() so "$" in a username can never inject patterns
+      return uname ? r.code.split('Name').join(uname) : r.code;
+    }
+    function ranksSource() {
+      // ranks are embedded in ranks.html (window.VOID_RANKS); data.json rankList is the fallback.
+      // This way the 24 ranks can never disappear, even with a stale or partial data.json.
+      if (window.VOID_RANKS && window.VOID_RANKS.length) return window.VOID_RANKS;
+      return (DATA && DATA.rankList) || [];
     }
     function fillMcSpans(container, code) {
       CORE.parseMcString(code).forEach(function (sp) {
@@ -694,37 +714,56 @@
       });
     }
     function initRanks() {
-      $('#rank-name').addEventListener('input', renderRanks);
-      $('#copy-all-ranks').addEventListener('click', function () {
-        var uname = $('#rank-name').value.trim();
-        var all = DATA.rankList.map(function (r) { return rankCode(r, uname); }).join('\n');
-        copyText(all, t('toast.copied'));
+      var nameIn = $('#rank-name'), copyAll = $('#copy-all-ranks');
+      if (!nameIn || !copyAll) return;
+      nameIn.addEventListener('input', renderRanks);
+      copyAll.addEventListener('click', function () {
+        var uname = nameIn.value.trim();
+        var list = ranksSource();
+        if (!list.length) { toast(t('ranksPage.empty')); return; }
+        var all = list.map(function (r) { return rankCode(r, uname); }).join('\n');
+        copyText(all, t('ranksPage.copyAll') + ' \u2014 ' + t('toast.copied'));
       });
       renderRanks();
     }
     function renderRanks() {
-      var uname = $('#rank-name').value.trim();
+      var nameIn = $('#rank-name');
       var grids = { staff: $('#ranks-staff'), member: $('#ranks-member') };
+      if (!nameIn || !grids.staff || !grids.member) return;
+      var uname = nameIn.value.trim();
+      var list = ranksSource();
       grids.staff.innerHTML = '';
       grids.member.innerHTML = '';
-      DATA.rankList.forEach(function (r) {
+      var copyAll = $('#copy-all-ranks');
+      if (copyAll) copyAll.disabled = !list.length;
+      list.forEach(function (r) {
         var code = rankCode(r, uname);
         var card = document.createElement('div');
         card.className = 'glass glow-hover rank-card';
         card.innerHTML =
           '<div class="rank-head"><span class="rank-name"></span>' +
           '<button type="button" class="copy-btn">' + ICON_COPY + '<span class="copy-label"></span></button></div>' +
-          '<div class="rank-preview"></div>';
+          '<div class="rank-preview"></div>' +
+          '<div class="rank-code" title="click to select the whole code"></div>';
         card.querySelector('.rank-name').textContent = r.label;
         var btn = card.querySelector('.copy-btn');
         btn.querySelector('.copy-label').textContent = t('fonts.copy');
         btn.setAttribute('aria-label', t('a11y.copy') + ' \u2014 ' + r.label);
         fillMcSpans(card.querySelector('.rank-preview'), code);
-        btn.addEventListener('click', function () { copyText(code, t('toast.copied')); });
+        // raw code is always visible + single click selects it entirely (manual copy fallback)
+        card.querySelector('.rank-code').textContent = code;
+        // each button closes over ITS OWN rank's code — copy always matches the clicked card
+        btn.addEventListener('click', function () { copyText(code, r.label + ' \u2014 ' + t('toast.copied')); });
         (grids[r.group] || grids.staff).appendChild(card);
       });
+      if (!list.length) {
+        var empty = document.createElement('div');
+        empty.className = 'no-results';
+        empty.textContent = t('ranksPage.empty');
+        grids.staff.appendChild(empty);
+      }
       var countEl = $('#rank-count');
-      if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(DATA.rankList.length));
+      if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(list.length));
     }
 
     /* ---- init ---- */

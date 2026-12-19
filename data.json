@@ -106,6 +106,7 @@
       "groupStaff": "Staff Permission",
       "groupMember": "Member rank",
       "copyAll": "کپی همه‌ی کدها",
+      "empty": "هیچ رنکی برای نمایش پیدا نشد.",
       "countText": "{n} رنک"
     },
     "toast": {
@@ -242,6 +243,7 @@
       "groupStaff": "Staff Permission",
       "groupMember": "Member rank",
       "copyAll": "Copy all codes",
+      "empty": "No ranks found to display.",
       "countText": "{n} ranks"
     },
     "toast": {
