@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نام گرادیانی ماینکرفت — VOID</title>
+<meta name="description" content="ساخت نام گرادیانی ماینکرفت با ۲ تا ۱۰ رنگ، ۸ پریست آماده و خروجی &#38;#RRGGBB برای دستور /nickname.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('void-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body data-page="minecraft">
+<div class="bg-orbs" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="container">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <polygon points="6,8 16,8 24,26 32,8 42,8 28,40 20,40" fill="url(#lg)"/>
+      </svg>
+      <span class="logo-text">VOID</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">خانه</a>
+      <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
+      <a href="minecraft.html" class="active" data-i18n="nav.minecraft">نام ماینکرفت</a>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
+      <button id="theme-toggle" class="icon-btn" aria-label="تغییر به حالت روشن"></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <span class="kicker">VOID</span>
+    <h1 data-i18n="minecraft.title">نام گرادیانی ماینکرفت</h1>
+    <p data-i18n="minecraft.subtitle">نام خود را گرادیانی کنید — خروجی آماده‌ی &#38;#RRGGBB برای پلاگین‌هایی که از دستور /nickname پشتیبانی می‌کنند.</p>
+  </section>
+
+  <section class="container" style="padding-bottom: 40px;">
+    <div class="mc-layout">
+
+      <div class="mc-left">
+        <div class="glass panel">
+          <div class="field" style="margin-top: 0;">
+            <label for="mc-text" data-i18n="minecraft.textLabel">متن نام</label>
+            <input id="mc-text" class="input" type="text" value="VOID" data-i18n-ph="minecraft.textPlaceholder" placeholder="مثلاً VOID" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="glass panel">
+          <h3 data-i18n="minecraft.colorsLabel" style="font-size: 1rem;">رنگ‌های گرادیان</h3>
+          <p class="hint" data-i18n="minecraft.colorsHint">بین ۲ تا ۱۰ رنگ؛ ردیف‌ها را بکشید یا با فلش‌ها جابه‌جا کنید تا ترتیب گرادیان عوض شود.</p>
+          <div id="color-rows" class="color-rows"></div>
+          <button id="add-color" type="button" class="btn btn-ghost add-color">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-i18n="minecraft.addColor">افزودن رنگ</span>
+          </button>
+        </div>
+
+        <div class="glass panel">
+          <h3 data-i18n="minecraft.presetsLabel" style="font-size: 1rem;">پریست‌های آماده</h3>
+          <div id="presets" class="presets"></div>
+        </div>
+
+        <div class="glass panel">
+          <h3 data-i18n="minecraft.formatsLabel" style="font-size: 1rem;">فرمت‌ها</h3>
+          <div class="format-pills">
+            <button type="button" class="fmt-pill" data-fmt="l" data-i18n="minecraft.formatBold">بولد (§l)</button>
+            <button type="button" class="fmt-pill" data-fmt="o" data-i18n="minecraft.formatItalic">ایتالیک (§o)</button>
+            <button type="button" class="fmt-pill" data-fmt="n" data-i18n="minecraft.formatUnderline">زیرخط (§n)</button>
+            <button type="button" class="fmt-pill" data-fmt="m" data-i18n="minecraft.formatStrike">خط‌خورده (§m)</button>
+            <button type="button" class="fmt-pill" data-fmt="k" data-i18n="minecraft.formatObfuscate">مبهم (§k)</button>
+          </div>
+          <div class="switch-row">
+            <label class="switch">
+              <input type="checkbox" id="nickname-toggle">
+              <span class="track"><span class="thumb"></span></span>
+            </label>
+            <div>
+              <div style="font-weight: 600; font-size: 0.92rem;" data-i18n="minecraft.nicknameLabel">افزودن دستور /nickname</div>
+              <div class="hint" data-i18n="minecraft.nicknameHint">روشن: خروجی با پیشوند «/nickname » ساخته می‌شود؛ خاموش: فقط کد.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mc-right">
+        <div class="glass panel previews">
+          <h3 data-i18n="minecraft.previewBigLabel" style="font-size: 1rem;">پیش‌نمایش بزرگ</h3>
+          <div id="big-preview" class="big-preview" style="margin-top: 14px;"></div>
+          <h3 data-i18n="minecraft.previewChatLabel" style="font-size: 1rem; margin-top: 20px;">پیش‌نمایش چت</h3>
+          <div class="chat-preview" style="margin-top: 14px;">
+            <div class="chat-line">
+              <span class="chat-player" id="chat-player" data-i18n="minecraft.chatPlayer">Steve</span>
+              <span class="chat-sep">&gt;</span>
+              <span id="chat-text" class="chat-text"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass panel">
+          <div class="output-block">
+            <div class="output-head">
+              <h3 data-i18n="minecraft.outFullLabel">خروجی کامل</h3>
+              <button id="copy-full" type="button" class="copy-btn" data-target="full" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="fonts.copy">کپی</span>
+              </button>
+            </div>
+            <div id="out-full" class="output-box" data-empty="—"></div>
+          </div>
+          <div class="output-block" style="margin-top: 20px;">
+            <div class="output-head">
+              <h3 data-i18n="minecraft.outColorsLabel">فقط کد رنگ‌ها</h3>
+              <button id="copy-colors" type="button" class="copy-btn" data-target="colors" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="fonts.copy">کپی</span>
+              </button>
+            </div>
+            <div id="out-colors" class="output-box" data-empty="—"></div>
+          </div>
+          <p class="hint" style="margin-top: 14px;" data-i18n="minecraft.outHint">کد کامل را کپی کنید و در بازی یا پلاگین خود استفاده کنید؛ کادر دوم فقط ترتیب کد رنگ‌ها را می‌دهد.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-logo">VOID</span>
+    <p data-i18n="footer.copyright">© VOID — Created by AmirHassan Hosseini</p>
+  </div>
+</footer>
+
+<div id="toast-root" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
