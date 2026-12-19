@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فونت‌ساز یونیکد — VOID</title>
+<meta name="description" content="بیش از ۵۰ استایل یونیکد با پیش‌نمایش زنده: کپیتال کوچک، بولد، اسکریپت، گوتیک، دایره‌ای، مربعی و… — کپی فوری.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('void-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body data-page="fonts">
+<div class="bg-orbs" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="container">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <polygon points="6,8 16,8 24,26 32,8 42,8 28,40 20,40" fill="url(#lg)"/>
+      </svg>
+      <span class="logo-text">VOID</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">خانه</a>
+      <a href="fonts.html" class="active" data-i18n="nav.fonts">فونت‌ساز</a>
+      <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
+      <button id="theme-toggle" class="icon-btn" aria-label="تغییر به حالت روشن"></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <span class="kicker">VOID</span>
+    <h1 data-i18n="fonts.title">فونت‌ساز یونیکد</h1>
+    <p data-i18n="fonts.subtitle">متن خود را بنویسید، استایل را انتخاب کنید و کپی کنید — بیش از ۵۰ استایل یونیکد با پیش‌نمایش زنده.</p>
+  </section>
+
+  <section class="container">
+    <div class="glass panel">
+      <div class="toolbar">
+        <div class="field">
+          <label for="font-input" data-i18n="fonts.inputLabel">متن شما</label>
+          <input id="font-input" class="input" type="text" data-i18n-ph="fonts.inputPlaceholder" placeholder="چیزی بنویسید… مثلاً VOID" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="font-search" data-i18n="fonts.searchLabel">جستجوی استایل</label>
+          <input id="font-search" class="input" type="search" data-i18n-ph="fonts.searchPlaceholder" placeholder="جستجو بین استایل‌ها (فارسی یا انگلیسی)…" autocomplete="off">
+        </div>
+      </div>
+      <div class="size-row">
+        <label for="font-size" data-i18n="fonts.sizeLabel">اندازه‌ی پیش‌نمایش</label>
+        <input id="font-size" type="range" min="14" max="48" step="1" value="24">
+        <span id="size-value" class="size-value">24px</span>
+      </div>
+    </div>
+
+    <p class="note" data-i18n="fonts.fallbackNote">کاراکترهای بدون نسخه‌ی یونیکد به‌صورت خودکار بدون تغییر باقی می‌مانند؛ متن فارسی هم دست‌نخورده عبور می‌کند.</p>
+    <p class="note" id="style-count">۵۲ استایل</p>
+
+    <div id="fonts-empty" class="empty-state" hidden data-i18n="fonts.empty">متنی وارد کنید تا استایل‌ها اینجا ساخته شوند.</div>
+    <div id="fonts-noresults" class="no-results" hidden data-i18n="fonts.noResults">استایلی با این نام پیدا نشد.</div>
+    <div id="styles-grid" class="styles-grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-logo">VOID</span>
+    <p data-i18n="footer.copyright">© VOID — Created by AmirHassan Hosseini</p>
+  </div>
+</footer>
+
+<div id="toast-root" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
