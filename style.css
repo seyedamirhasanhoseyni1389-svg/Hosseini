@@ -338,14 +338,14 @@ img, svg { max-width: 100%; height: auto; }
 
 .previews { display: flex; flex-direction: column; gap: 16px; }
 .big-preview {
-  min-height: 96px; display: flex; align-items: center; padding: 22px; border-radius: 14px;
+  min-height: 96px; display: block; direction: ltr; padding: 22px; border-radius: 14px;
   background: var(--input-bg); border: 1px solid var(--card-border-soft);
   font-family: var(--font-en); font-size: 2.4rem; font-weight: 700; word-break: break-word; overflow-wrap: anywhere;
   letter-spacing: 0.02em;
 }
 .big-preview span { text-shadow: 0 3px 0 rgba(0,0,0,0.45); }
 .chat-preview { border-radius: 14px; background: var(--chat-bg); border: 1px solid var(--card-border-soft); padding: 16px 18px; }
-.chat-line { display: flex; gap: 8px; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.02rem; align-items: baseline; flex-wrap: wrap; }
+.chat-line { display: flex; gap: 8px; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.02rem; align-items: baseline; flex-wrap: wrap; direction: ltr; }
 .chat-player { color: #55ffff; font-weight: 700; }
 .chat-sep { color: var(--muted); }
 .chat-text { word-break: break-word; }
@@ -362,6 +362,24 @@ img, svg { max-width: 100%; height: auto; }
   min-height: 64px; color: var(--text); white-space: pre-wrap;
 }
 .output-box:empty::before { content: attr(data-empty); color: var(--muted); font-style: italic; }
+
+/* ---------- ranks page ---------- */
+.name-row { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.name-row .field { flex: 1; min-width: 240px; margin-top: 0; }
+.name-row .btn { margin-top: 26px; }
+.group-head { margin-top: 36px; }
+.group-title { font-size: clamp(1.3rem, 3.5vw, 1.7rem); font-weight: 800; font-family: var(--font-en); direction: ltr; margin-top: 8px; }
+.ranks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 22px; }
+.rank-card { padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+.rank-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rank-name { font-family: var(--font-en); font-weight: 700; font-size: 0.92rem; color: var(--accent-2); direction: ltr; letter-spacing: 0.02em; }
+.rank-preview {
+  direction: ltr; text-align: left; font-family: 'Consolas', 'Courier New', monospace;
+  background: var(--input-bg); border: 1px solid var(--card-border-soft); border-radius: 12px;
+  padding: 14px 16px; min-height: 54px; font-size: 1.02rem; line-height: 1.8;
+  word-break: break-word; overflow-wrap: anywhere;
+}
+.rank-preview span { text-shadow: 2px 2px 0 rgba(0,0,0,0.6); }
 
 /* ---------- toast ---------- */
 #toast-root { position: fixed; bottom: 24px; inset-inline-start: 50%; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
@@ -405,6 +423,7 @@ img, svg { max-width: 100%; height: auto; }
   .stat { min-width: 120px; padding: 14px 16px; }
   .creator-card { padding: 24px; }
   .hex-input { width: 88px; }
+  .ranks-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

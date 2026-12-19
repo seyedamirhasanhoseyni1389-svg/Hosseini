@@ -229,6 +229,70 @@
     return { full: nickname ? '/nickname ' + full : full, colorsOnly: colorsOnly };
   }
 
+  /* ---------------- Minecraft color-code parser (&#RRGGBB + legacy &0-&f) ---------------- */
+  var LEGACY_COLORS = {
+    '0': '#000000', '1': '#0000AA', '2': '#00AA00', '3': '#00AAAA',
+    '4': '#AA0000', '5': '#AA00AA', '6': '#FFAA00', '7': '#AAAAAA',
+    '8': '#555555', '9': '#5555FF', 'a': '#55FF55', 'b': '#55FFFF',
+    'c': '#FF5555', 'd': '#FF55FF', 'e': '#FFFF55', 'f': '#FFFFFF'
+  };
+
+  function parseMcString(str) {
+    // vanilla behavior: a color code resets formatting; style codes carry the current color
+    var spans = [];
+    var cur = { text: '', color: null, bold: false, italic: false, underline: false, strike: false, obf: false };
+    function flush() { if (cur.text !== '') spans.push(cur); }
+    function fresh(color, keepStyles) {
+      cur = {
+        text: '', color: color,
+        bold: keepStyles ? cur.bold : false,
+        italic: keepStyles ? cur.italic : false,
+        underline: keepStyles ? cur.underline : false,
+        strike: keepStyles ? cur.strike : false,
+        obf: keepStyles ? cur.obf : false
+      };
+    }
+    if (typeof str !== 'string') return spans;
+    var i = 0;
+    while (i < str.length) {
+      var ch = str.charAt(i);
+      if ((ch === '&' || ch === '\u00A7') && i + 1 < str.length) {
+        var nx = str.charAt(i + 1);
+        if (nx === '#' && i + 7 < str.length && /^[0-9a-fA-F]{6}$/.test(str.substr(i + 2, 6))) {
+          flush();
+          fresh('#' + str.substr(i + 2, 6).toUpperCase(), false);
+          i += 8;
+          continue;
+        }
+        var c = nx.toLowerCase();
+        if (LEGACY_COLORS[c]) {
+          flush();
+          fresh(LEGACY_COLORS[c], false);
+          i += 2;
+          continue;
+        }
+        if (c === 'l' || c === 'o' || c === 'n' || c === 'm' || c === 'k' || c === 'r') {
+          flush();
+          if (c === 'r') { fresh(null, false); }
+          else {
+            fresh(cur.color, true);
+            if (c === 'l') cur.bold = true;
+            else if (c === 'o') cur.italic = true;
+            else if (c === 'n') cur.underline = true;
+            else if (c === 'm') cur.strike = true;
+            else cur.obf = true;
+          }
+          i += 2;
+          continue;
+        }
+      }
+      cur.text += ch;
+      i++;
+    }
+    flush();
+    return spans;
+  }
+
   /* ---------------- exports (pure core, testable in Node) ---------------- */
   var CORE = {
     STYLES: STYLES,
@@ -237,7 +301,8 @@
     hexToRgb: hexToRgb,
     rgbToHex: rgbToHex,
     lerpStops: lerpStops,
-    gradientCode: gradientCode
+    gradientCode: gradientCode,
+    parseMcString: parseMcString
   };
 
   /* ================= Part 2: browser bootstrap ================= */
@@ -337,6 +402,7 @@
       var page = document.body.getAttribute('data-page');
       if (page === 'fonts') renderFonts();
       if (page === 'minecraft') renderMcAll();
+      if (page === 'ranks') renderRanks();
     }
 
     /* ---- 3D tilt ---- */
@@ -611,6 +677,56 @@
       if (mc.colors.length) { renderColorRows(); renderMcOutputs(); }
     }
 
+    /* ================= RANKS PAGE ================= */
+    function rankCode(r, uname) {
+      return uname ? r.code.replace(/Name/g, uname) : r.code;
+    }
+    function fillMcSpans(container, code) {
+      CORE.parseMcString(code).forEach(function (sp) {
+        var s = document.createElement('span');
+        s.textContent = sp.text;
+        if (sp.color) s.style.color = sp.color;
+        if (sp.bold) s.style.fontWeight = '700';
+        if (sp.italic) s.style.fontStyle = 'italic';
+        if (sp.underline) s.style.textDecoration = 'underline';
+        else if (sp.strike) s.style.textDecoration = 'line-through';
+        container.appendChild(s);
+      });
+    }
+    function initRanks() {
+      $('#rank-name').addEventListener('input', renderRanks);
+      $('#copy-all-ranks').addEventListener('click', function () {
+        var uname = $('#rank-name').value.trim();
+        var all = DATA.rankList.map(function (r) { return rankCode(r, uname); }).join('\n');
+        copyText(all, t('toast.copied'));
+      });
+      renderRanks();
+    }
+    function renderRanks() {
+      var uname = $('#rank-name').value.trim();
+      var grids = { staff: $('#ranks-staff'), member: $('#ranks-member') };
+      grids.staff.innerHTML = '';
+      grids.member.innerHTML = '';
+      DATA.rankList.forEach(function (r) {
+        var code = rankCode(r, uname);
+        var card = document.createElement('div');
+        card.className = 'glass glow-hover rank-card';
+        card.innerHTML =
+          '<div class="rank-head"><span class="rank-name"></span>' +
+          '<button type="button" class="copy-btn">' + ICON_COPY + '<span class="copy-label"></span></button></div>' +
+          '<div class="rank-preview"></div>';
+        card.querySelector('.rank-name').textContent = r.label;
+        var btn = card.querySelector('.copy-btn');
+        btn.querySelector('.copy-label').textContent = t('fonts.copy');
+        btn.setAttribute('aria-label', t('a11y.copy') + ' \u2014 ' + r.label);
+        fillMcSpans(card.querySelector('.rank-preview'), code);
+        btn.addEventListener('click', function () { copyText(code, t('toast.copied')); });
+        (grids[r.group] || grids.staff).appendChild(card);
+      });
+      var countEl = $('#rank-count');
+      if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(DATA.rankList.length));
+    }
+
     /* ---- init ---- */
     function init() {
       document.documentElement.setAttribute('data-theme', theme);
@@ -622,6 +738,7 @@
       var page = document.body.getAttribute('data-page');
       if (page === 'fonts') initFonts();
       if (page === 'minecraft') initMinecraft();
+      if (page === 'ranks') initRanks();
     }
 
     /* copy buttons present on the minecraft page (static HTML) */

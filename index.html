@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VOID — ابزارهای گیمینگ</title>
-<meta name="description" content="VOID — دو ابزار گیمینگ رایگان و دوزبانه: فونت‌ساز یونیکد و نام گرادیانی ماینکرفت. کاملاً سمت کلاینت، بدون ارسال داده.">
+<meta name="description" content="VOID — سه ابزار گیمینگ رایگان و دوزبانه: فونت‌ساز یونیکد، نام گرادیانی ماینکرفت و رنک‌های IRMC. کاملاً سمت کلاینت، بدون ارسال داده.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
       <a href="index.html" class="active" data-i18n="nav.home">خانه</a>
       <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
       <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
+      <a href="ranks.html" data-i18n="nav.ranks">رنک‌ها</a>
     </div>
     <div class="header-actions">
       <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
@@ -50,12 +51,17 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
         <span data-i18n="home.ctaMinecraft">نام گرادیانی ماینکرفت</span>
       </a>
+      <a class="btn btn-ghost" href="ranks.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>
+        <span data-i18n="home.ctaRanks">رنک‌های IRMC</span>
+      </a>
     </div>
     <p class="hero-hint" data-i18n="home.ctaHint">همه‌چیز در مرورگر خود شما اجرا می‌شود</p>
     <div class="stats">
       <div class="glass stat"><b>52</b><span data-i18n="home.stats.0.label">استایل یونیکد</span></div>
       <div class="glass stat"><b>8</b><span data-i18n="home.stats.1.label">پریست گرادیان</span></div>
-      <div class="glass stat"><b>0</b><span data-i18n="home.stats.2.label">ردیاب و تبلیغ</span></div>
+      <div class="glass stat"><b>24</b><span data-i18n="home.stats.2.label">رنک IRMC</span></div>
+      <div class="glass stat"><b>0</b><span data-i18n="home.stats.3.label">ردیاب و تبلیغ</span></div>
     </div>
   </section>
 
@@ -74,6 +80,12 @@
         <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
         <h3 data-i18n="home.cardMinecraftTitle">نام گرادیانی ماینکرفت</h3>
         <p data-i18n="home.cardMinecraftDesc">نام ماینکرفت با گرادیان ۲ تا ۱۰ رنگ، ۸ پریست آماده، فرمت‌های §l §o §n §m §k و خروجی &#38;#RRGGBB برای پلاگین‌هایی مثل /nickname.</p>
+        <span class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span data-i18n="home.cardOpen">باز کردن ابزار</span></span>
+      </a>
+      <a class="glass glow-hover tilt tool-card" href="ranks.html">
+        <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.735H5.81a1 1 0 0 1-.957-.735L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
+        <h3 data-i18n="home.cardRanksTitle">رنک‌های IRMC</h3>
+        <p data-i18n="home.cardRanksDesc">فرمت آماده‌ی ۲۴ رنک سرور IRMC — از Director تا Surena — با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود و کد RGB/HEX هر رنک را کپی کنید.</p>
         <span class="card-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span data-i18n="home.cardOpen">باز کردن ابزار</span></span>
       </a>
     </div>

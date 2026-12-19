@@ -4,10 +4,10 @@
 
 [فارسی]
 
-این پوشه یک سایت کامل و استاتیک است: فقط ۷ فایل، بدون هیچ زیرپوشه،
+این پوشه یک سایت کامل و استاتیک است: فقط ۸ فایل، بدون هیچ زیرپوشه،
 بدون Next.js / React / npm / مرحله بیلد. برای انتشار روی GitHub Pages:
 
-1) محتویات همین پوشه (۷ فایل، نه خود پوشه) را در ریشه‌ی مخزن GitHub
+1) محتویات همین پوشه (۸ فایل، نه خود پوشه) را در ریشه‌ی مخزن GitHub
    آپلود کنید — یعنی index.html باید دقیقاً در ریشه‌ی مخزن باشد.
 2) در مخزن به Settings → Pages بروید.
 3) در بخش «Build and deployment»، گزینه‌ی Source را روی
@@ -24,18 +24,19 @@
 - index.html        صفحه‌ی اصلی (خانه / درباره / سازنده)
 - fonts.html        فونت‌ساز یونیکد (۵۲ استایل)
 - minecraft.html    نام گرادیانی ماینکرفت
+- ranks.html        رنک‌های IRMC (پیش‌نمایش + کپی کد RGB/HEX)
 - style.css         استایل (تم تاریک/روشن، گلس، گرادیان، ریسپانسیو)
 - script.js         منطق (دوزبانه، تم، موتور یونیکد و گرادیان)
-- data.json         متن‌های فارسی/انگلیسی، نام استایل‌ها، پریست‌ها
+- data.json         متن‌های فارسی/انگلیسی، نام استایل‌ها، پریست‌ها، رنک‌ها
 - README.txt        همین فایل
 
 [English]
 
-This folder is a complete static site: exactly 7 flat files, no
+This folder is a complete static site: exactly 8 flat files, no
 subfolders, no Next.js / React / npm / build step. To publish on
 GitHub Pages:
 
-1) Upload the CONTENTS of this folder (the 7 files, not the folder
+1) Upload the CONTENTS of this folder (the 8 files, not the folder
    itself) to the root of your GitHub repository — index.html must sit
    at the repository root.
 2) In your repo, go to Settings → Pages.

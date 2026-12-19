@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رنک‌های IRMC — VOID</title>
+<meta name="description" content="فرمت آماده‌ی رنک‌های سرور IRMC با پیش‌نمایش زنده؛ نام کاربر جایگزین Name می‌شود و کد RGB/HEX هر رنک قابل کپی است.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>(function(){try{var t=localStorage.getItem('void-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body data-page="ranks">
+<div class="bg-orbs" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="container">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <polygon points="6,8 16,8 24,26 32,8 42,8 28,40 20,40" fill="url(#lg)"/>
+      </svg>
+      <span class="logo-text">VOID</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">خانه</a>
+      <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
+      <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
+      <a href="ranks.html" class="active" data-i18n="nav.ranks">رنک‌ها</a>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
+      <button id="theme-toggle" class="icon-btn" aria-label="تغییر به حالت روشن"></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <span class="kicker">VOID</span>
+    <h1 data-i18n="ranksPage.title">رنک‌های IRMC</h1>
+    <p data-i18n="ranksPage.subtitle">فرمت آماده‌ی رنک‌های سرور IRMC با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود، بعد کد RGB/HEX هر رنک را کپی کنید.</p>
+  </section>
+
+  <section class="container">
+    <div class="glass panel">
+      <div class="name-row">
+        <div class="field">
+          <label for="rank-name" data-i18n="ranksPage.nameLabel">نام کاربر</label>
+          <input id="rank-name" class="input" type="text" data-i18n-ph="ranksPage.namePlaceholder" placeholder="مثلاً Steve" autocomplete="off">
+          <p class="hint" data-i18n="ranksPage.nameHint">این نام جایگزین «Name» در پیش‌نمایش و کد خروجی می‌شود؛ اگر خالی بماند، همان Name نمایش داده می‌شود.</p>
+        </div>
+        <button id="copy-all-ranks" type="button" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-i18n="ranksPage.copyAll">کپی همه‌ی کدها</span>
+        </button>
+      </div>
+    </div>
+    <p class="note" id="rank-count">۲۴ رنک</p>
+
+    <div class="group-head">
+      <span class="kicker">IRMC</span>
+      <h2 class="group-title" data-i18n="ranksPage.groupStaff">Staff Permission</h2>
+    </div>
+    <div id="ranks-staff" class="ranks-grid"></div>
+
+    <div class="group-head" style="padding-bottom: 40px;">
+      <span class="kicker">IRMC</span>
+      <h2 class="group-title" data-i18n="ranksPage.groupMember">Member rank</h2>
+    </div>
+    <div id="ranks-member" class="ranks-grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-logo">VOID</span>
+    <p data-i18n="footer.copyright">© VOID — Created by AmirHassan Hosseini</p>
+  </div>
+</footer>
+
+<div id="toast-root" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
