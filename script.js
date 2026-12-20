@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '7'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '8'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -731,6 +731,13 @@
         container.appendChild(s);
       });
     }
+    /* shared with auth.js / panel.html */
+    window.fillMcSpans = fillMcSpans;
+    window.voidToast = toast;
+    window.voidT = t;
+    window.voidRankBase = function () {
+      return (window.VOID_RANKS && window.VOID_RANKS.length) ? window.VOID_RANKS.slice() : ((DATA && DATA.rankList) || []);
+    };
     /* "+" button + modal: ask for category / rank name / code, then store it in localStorage */
     function initRankModal() {
       var fab = $('#add-rank-fab'), overlay = $('#rank-modal');
@@ -869,6 +876,18 @@
         });
         track.appendChild(group);
       }
+      /* px-measured loop point: immune to any percentage-width quirk, so the
+         strip can never blank out near the seam (ranks keep cycling forever) */
+      function setMarqueeHalf() {
+        var g = track.querySelector('.marquee-group');
+        if (!g) return;
+        var w = Math.round(g.getBoundingClientRect().width);
+        if (w > 0) track.style.setProperty('--marquee-half', '-' + w + 'px');
+      }
+      setMarqueeHalf();
+      setTimeout(setMarqueeHalf, 400);
+      setTimeout(setMarqueeHalf, 1500);
+      window.addEventListener('resize', setMarqueeHalf);
     }
 
     /* ---- IRMC Staff's: auto-sliding team carousel (one card every 3s) ---- */

@@ -92,8 +92,12 @@ Files:
 - ranks.html            IRMC ranks — 5 groups: HighRanks / ADMINS / Mod /
                         Helper / Member Ranks (live preview + RGB/HEX copy,
                         hero logo, "+" button to add your own custom ranks)
+- panel.html            user panel (sign in/up, GitHub device-flow login,
+                        profile, IRMC rank requests, admin tools)
+- auth.js               accounts engine (SHA-256 hashing, GitHub OAuth
+                        device flow, rank system — 100% client-side)
 - iran-minecraft.png    transparent IRMC logo at the top of the ranks page
-                        (spins 30° on hover)
+                        (spins on hover + a slow continuous spin)
 - style.css             styles (dark/light, glass, mobile menu, responsive)
 - script.js             logic (bilingual, theme, unicode + gradient engine,
                         custom ranks, rank marquee, staff carousel, particles)

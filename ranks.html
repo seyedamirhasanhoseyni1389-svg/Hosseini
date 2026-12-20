@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07050d">
@@ -39,6 +39,7 @@
       <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
       <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
       <a href="ranks.html" class="active" data-i18n="nav.ranks">رنک‌ها</a>
+      <a href="panel.html" id="auth-chip" class="auth-chip" data-i18n="nav.panel">پنل</a>
     </div>
     <div class="header-actions">
       <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
@@ -154,7 +155,7 @@
 /* Embedded rank data — the ranks page renders from here, so it works even if
    data.json is stale, partially replaced or unreachable. Keep in sync with the
    "rankList" array in data.json (a Node test checks they stay identical). */
-window.VOID_VERSION = '7';
+window.VOID_VERSION = '8';
 /* Page strings live here too, so the ranks page renders correctly even when
    data.json cannot be fetched (file:// or broken upload). Mirrors data.json. */
 window.VOID_FALLBACK_I18N = {
@@ -238,34 +239,189 @@ window.VOID_FALLBACK_I18N = {
   }
 };
 window.VOID_RANKS = [
-  { "id": "owner", "group": "highranks", "label": "Owner", "code": "&#5A009B&lO&#6800B3&lW&#7600CB&lN&#8300E2&lE&#9100FA&lR &#9100FAName" },
-  { "id": "techleader", "group": "highranks", "label": "TechLeader", "code": "&#2B4AFF&lT&#2759FF&lE&#2268FF&lC&#1E77FF&lH&7-&#1695FF&lL&#11A4FF&lE&#0DB3FF&lA&#09C2FF&lD&#04D1FF&lE&#00E0FF&lR &#00E0FFName" },
-  { "id": "director", "group": "highranks", "label": "Director", "code": "&#000977&lD&#000c8a&lI&#000f9d&lR&#0012b1&lE&#0016c4&lC&#0019d8&lT&#001ceb&lO&#0020ff&lR &#0020ffName" },
-  { "id": "cheif", "group": "highranks", "label": "CHEIF", "code": "&#797000&lC&#8c7f00&lH&#9f8e00&lI&#b29d00&lE&#c6ad00&lF &#c6ad00Name" },
-  { "id": "overseer", "group": "highranks", "label": "OVERSEER", "code": "&#FF3400&lO&#FF4000&lV&#FF4B00&lE&#FF5700&lR&#FF6300&lS&#FF6F00&lE&#FF7A00&lE&#FF8600&lR &#FF8600Name" },
-  { "id": "manager", "group": "highranks", "label": "MANAGER", "code": "&#A141D0&lM&#A44AD8&lA&#A652E0&lN&#A95BE8&lA&#AB64EF&lG&#AE6CF7&lE&#B075FF&lR &#B075FFName" },
-  { "id": "supervisor", "group": "highranks", "label": "SUPERVISOR", "code": "&#0089b0&lS&#0090b7&lU&#0097be&lP&#009ec6&lE&#00a5cd&lR&#00acd4&lV&#00b3dc&lI&#00bae3&lS&#00c1ea&lO&#00c8f2&lR &#00c8f2Name" },
-  { "id": "headadmin", "group": "admins", "label": "HeadAdmin", "code": "&#3b444b&lH&7-&#cc0605&lADMIN &#cc0605Name" },
-  { "id": "sradmin", "group": "admins", "label": "SrAdmin", "code": "&#ffff00&lSR&7-&#cc0605&lADMIN &#cc0605Name" },
-  { "id": "admin", "group": "admins", "label": "Admin", "code": "&#cc0605&lADMIN &#cc0605Name" },
-  { "id": "jradmin", "group": "admins", "label": "JrAdmin", "code": "&#f2f3f4&lJR&7-&#cc0605&lADMIN &#cc0605Name" },
-  { "id": "headmod", "group": "mods", "label": "HeadMod", "code": "&b&lH&7-&#30d5c8&lMOD &fName" },
-  { "id": "srmod", "group": "mods", "label": "SrMod", "code": "&#f2f3f4&lSR&7-&#30d5c8&lMOD &fName" },
-  { "id": "mod4", "group": "mods", "label": "Mod4", "code": "&#30d5c8&lMOD 4 &fName" },
-  { "id": "mod3", "group": "mods", "label": "Mod3", "code": "&#30d5c8&lMOD 3 &fName" },
-  { "id": "mod2", "group": "mods", "label": "Mod2", "code": "&#30d5c8&lMOD 2 &fName" },
-  { "id": "mod1", "group": "mods", "label": "Mod1", "code": "&#30d5c8&lMOD 1 &fName" },
-  { "id": "betamod", "group": "mods", "label": "BetaMod", "code": "&#c2c2c2&lB&7-&#30d5c8&lMOD &fName" },
-  { "id": "headhelper", "group": "helpers", "label": "HeadHelper", "code": "&#ff3e18&lH&7-&#37ff00&lHELPER &fName" },
-  { "id": "srhelper", "group": "helpers", "label": "SrHelper", "code": "&#fbff00&lSR&7-&#37ff00&lHELPER &fName" },
-  { "id": "helper4", "group": "helpers", "label": "Helper4", "code": "&#37ff00&lHELPER 4 &fName" },
-  { "id": "helper3", "group": "helpers", "label": "Helper3", "code": "&#37ff00&lHELPER 3 &fName" },
-  { "id": "helper2", "group": "helpers", "label": "Helper2", "code": "&#37ff00&lHELPER 2 &fName" },
-  { "id": "helper1", "group": "helpers", "label": "Helper1", "code": "&#37ff00&lHELPER 1 &fName" },
-  { "id": "betahelper", "group": "helpers", "label": "BetaHelper", "code": "&#c2c2c2&lB&7-&#37ff00&lHELPER &fName" },
-  { "id": "surena", "group": "member", "label": "Surena", "code": "&#ff9900&lSURENA &7Name" }
+  {
+    "id": "owner",
+    "group": "highranks",
+    "label": "Owner",
+    "code": "&#5A009B&lO&#6800B3&lW&#7600CB&lN&#8300E2&lE&#9100FA&lR &#9100FAName"
+  },
+  {
+    "id": "techleader",
+    "group": "highranks",
+    "label": "TechLeader",
+    "code": "&#2B4AFF&lT&#2759FF&lE&#2268FF&lC&#1E77FF&lH&7-&#1695FF&lL&#11A4FF&lE&#0DB3FF&lA&#09C2FF&lD&#04D1FF&lE&#00E0FF&lR &#00E0FFName"
+  },
+  {
+    "id": "director",
+    "group": "highranks",
+    "label": "Director",
+    "code": "&#000977&lD&#000c8a&lI&#000f9d&lR&#0012b1&lE&#0016c4&lC&#0019d8&lT&#001ceb&lO&#0020ff&lR &#0020ffName"
+  },
+  {
+    "id": "cheif",
+    "group": "highranks",
+    "label": "CHEIF",
+    "code": "&#797000&lC&#8c7f00&lH&#9f8e00&lI&#b29d00&lE&#c6ad00&lF &#c6ad00Name"
+  },
+  {
+    "id": "overseer",
+    "group": "highranks",
+    "label": "OVERSEER",
+    "code": "&#FF3400&lO&#FF4000&lV&#FF4B00&lE&#FF5700&lR&#FF6300&lS&#FF6F00&lE&#FF7A00&lE&#FF8600&lR &#FF8600Name"
+  },
+  {
+    "id": "manager",
+    "group": "highranks",
+    "label": "MANAGER",
+    "code": "&#A141D0&lM&#A44AD8&lA&#A652E0&lN&#A95BE8&lA&#AB64EF&lG&#AE6CF7&lE&#B075FF&lR &#B075FFName"
+  },
+  {
+    "id": "supervisor",
+    "group": "highranks",
+    "label": "SUPERVISOR",
+    "code": "&#0089b0&lS&#0090b7&lU&#0097be&lP&#009ec6&lE&#00a5cd&lR&#00acd4&lV&#00b3dc&lI&#00bae3&lS&#00c1ea&lO&#00c8f2&lR &#00c8f2Name"
+  },
+  {
+    "id": "headadmin",
+    "group": "admins",
+    "label": "HeadAdmin",
+    "code": "&#3b444b&lH&7-&#cc0605&lADMIN &#cc0605Name"
+  },
+  {
+    "id": "sradmin",
+    "group": "admins",
+    "label": "SrAdmin",
+    "code": "&#ffff00&lSR&7-&#cc0605&lADMIN &#cc0605Name"
+  },
+  {
+    "id": "admin",
+    "group": "admins",
+    "label": "Admin",
+    "code": "&#cc0605&lADMIN &#cc0605Name"
+  },
+  {
+    "id": "jradmin",
+    "group": "admins",
+    "label": "JrAdmin",
+    "code": "&#f2f3f4&lJR&7-&#cc0605&lADMIN &#cc0605Name"
+  },
+  {
+    "id": "headmod",
+    "group": "mods",
+    "label": "HeadMod",
+    "code": "&b&lH&7-&#30d5c8&lMOD &fName"
+  },
+  {
+    "id": "srmod",
+    "group": "mods",
+    "label": "SrMod",
+    "code": "&#f2f3f4&lSR&7-&#30d5c8&lMOD &fName"
+  },
+  {
+    "id": "mod4",
+    "group": "mods",
+    "label": "Mod4",
+    "code": "&#30d5c8&lMOD 4 &fName"
+  },
+  {
+    "id": "mod3",
+    "group": "mods",
+    "label": "Mod3",
+    "code": "&#30d5c8&lMOD 3 &fName"
+  },
+  {
+    "id": "mod2",
+    "group": "mods",
+    "label": "Mod2",
+    "code": "&#30d5c8&lMOD 2 &fName"
+  },
+  {
+    "id": "mod1",
+    "group": "mods",
+    "label": "Mod1",
+    "code": "&#30d5c8&lMOD 1 &fName"
+  },
+  {
+    "id": "betamod",
+    "group": "mods",
+    "label": "BetaMod",
+    "code": "&#c2c2c2&lB&7-&#30d5c8&lMOD &fName"
+  },
+  {
+    "id": "headhelper",
+    "group": "helpers",
+    "label": "HeadHelper",
+    "code": "&#ff3e18&lH&7-&#37ff00&lHELPER &fName"
+  },
+  {
+    "id": "srhelper",
+    "group": "helpers",
+    "label": "SrHelper",
+    "code": "&#fbff00&lSR&7-&#37ff00&lHELPER &fName"
+  },
+  {
+    "id": "helper4",
+    "group": "helpers",
+    "label": "Helper4",
+    "code": "&#37ff00&lHELPER 4 &fName"
+  },
+  {
+    "id": "helper3",
+    "group": "helpers",
+    "label": "Helper3",
+    "code": "&#37ff00&lHELPER 3 &fName"
+  },
+  {
+    "id": "helper2",
+    "group": "helpers",
+    "label": "Helper2",
+    "code": "&#37ff00&lHELPER 2 &fName"
+  },
+  {
+    "id": "helper1",
+    "group": "helpers",
+    "label": "Helper1",
+    "code": "&#37ff00&lHELPER 1 &fName"
+  },
+  {
+    "id": "betahelper",
+    "group": "helpers",
+    "label": "BetaHelper",
+    "code": "&#c2c2c2&lB&7-&#37ff00&lHELPER &fName"
+  },
+  {
+    "id": "surena",
+    "group": "member",
+    "label": "Surena",
+    "code": "&#ff9900&lSURENA &7Name"
+  },
+  {
+    "id": "cyrus",
+    "group": "member",
+    "label": "Cyrus",
+    "code": "&b&lCYRUS &7Name"
+  },
+  {
+    "id": "rostam",
+    "group": "member",
+    "label": "ROSTAM",
+    "code": "&#007fff&lROSTAM &7Name"
+  },
+  {
+    "id": "simorgh",
+    "group": "member",
+    "label": "SIMORGH",
+    "code": "&e&lSIMORGH &7Name"
+  },
+  {
+    "id": "chamrosh",
+    "group": "member",
+    "label": "CHAMROSH",
+    "code": "&2&lCHAMROSH &7Name"
+  }
 ];
 </script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
+<script src="auth.js?v=8"></script>
 </body>
 </html>
