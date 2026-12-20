@@ -27,24 +27,8 @@
       "cardMinecraftTitle": "نام گرادیانی ماینکرفت",
       "cardMinecraftDesc": "نام ماینکرفت با گرادیان ۲ تا ۱۰ رنگ، ۸ پریست آماده، فرمت‌های §l §o §n §m §k و خروجی &#RRGGBB برای پلاگین‌هایی مثل /nickname.",
       "cardRanksTitle": "رنک‌های IRMC",
-      "cardRanksDesc": "فرمت آماده‌ی ۲۴ رنک سرور IRMC — از Director تا Surena — با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود و کد RGB/HEX هر رنک را کپی کنید.",
-      "cardOpen": "باز کردن ابزار",
-      "featuresKicker": "چرا VOID",
-      "featuresTitle": "ساخته‌شده برای گیمرها",
-      "features": [
-        { "title": "کاملاً سمت کلاینت", "desc": "هیچ داده‌ای به هیچ سروری ارسال نمی‌شود؛ همه‌ی محاسبه‌ها در مرورگر خودتان انجام می‌شود." },
-        { "title": "دوزبانه", "desc": "رابط کامل فارسی و انگلیسی با پشتیبانی راست‌به‌چپ؛ زبان انتخابی شما به‌خاطر سپرده می‌شود." },
-        { "title": "حالت تاریک و روشن", "desc": "تم تاریک به‌صورت پیش‌فرض فعال است و انتخاب شما برای دفعات بعد ذخیره می‌شود." },
-        { "title": "بدون نصب و ثبت‌نام", "desc": "نیازی به حساب کاربری یا افزونه نیست؛ صفحه را باز کنید و همینطور استفاده کنید." }
-      ],
-      "aboutKicker": "درباره",
-      "aboutTitle": "درباره VOID",
-      "aboutP1": "VOID یک مجموعه‌ی کوچک از ابزارهای گیمینگ است که با یک هدف ساده ساخته شد: شخصی‌سازی نام و استایل در بازی‌ها باید سریع، رایگان و بدون دردسر باشد. به‌جای سایت‌های شلوغ پر از تبلیغ و پنجره‌های باز‌شو، سه ابزار تمیز و متمرکز در اختیار شماست که دقیقاً همان یک کار را خوب انجام می‌دهند.",
-      "aboutP2": "هر سه ابزار به‌صورت کامل در مرورگر اجرا می‌شوند؛ هیچ متنی، رنگی یا تنظیمی به بیرون ارسال نمی‌شود. رابط کاربری دوزبانه (فارسی/انگلیسی) است، روی موبایل و دسکتاپ به‌خوبی کار می‌کند و صفحه‌ها با یک فایل HTML ساده میزبانی می‌شوند؛ یعنی همین پوشه را می‌توانید روی هر هاست استاتیکی — از جمله GitHub Pages — بالا بیاورید.",
-      "creatorKicker": "سازنده",
-      "creatorTitle": "سازنده",
-      "creatorName": "AmirHassan Hosseini",
-      "creatorDesc": "طراح و توسعه‌دهنده‌ی VOID. این نسخه با HTML، CSS و جاوااسکریپت خالص ساخته شده است — بدون هیچ فریم‌ورک و مرحله‌ی بیلد — تا میزبانی آن روی GitHub Pages فقط با آپلود پوشه ممکن باشد."
+      "cardRanksDesc": "فرمت آماده‌ی ۲۶ رنک سرور IRMC — از Owner تا Surena — با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود و کد RGB/HEX هر رنک را کپی کنید.",
+      "cardOpen": "باز کردن ابزار"
     },
     "fonts": {
       "title": "فونت‌ساز یونیکد",
@@ -120,7 +104,7 @@
       "badHex": "کد رنگ نامعتبر بود و اصلاح شد.",
       "presetApplied": "پریست اعمال شد."
     },
-    "footer": { "copyright": "© VOID — Created by AmirHassan Hosseini" },
+    "footer": { "copyright": "© VOID" },
     "styles": {
       "bold": "بولد", "italic": "ایتالیک", "boldItalic": "بولد ایتالیک",
       "sans": "سانس", "sansBold": "سانس بولد", "sansItalic": "سانس ایتالیک", "sansBoldItalic": "سانس بولد ایتالیک",
@@ -167,24 +151,8 @@
       "cardMinecraftTitle": "Minecraft Gradient Nickname",
       "cardMinecraftDesc": "2–10 gradient colors, 8 ready presets, §l §o §n §m §k formats and &#RRGGBB output for plugins like /nickname.",
       "cardRanksTitle": "IRMC Ranks",
-      "cardRanksDesc": "Ready-made formats for all 24 IRMC server ranks — from Director to Surena — with live preview; type a username to replace Name and copy each rank's RGB/HEX code.",
-      "cardOpen": "Open tool",
-      "featuresKicker": "Why VOID",
-      "featuresTitle": "Built for gamers",
-      "features": [
-        { "title": "Fully client-side", "desc": "Nothing is ever sent to a server; every calculation happens inside your own browser." },
-        { "title": "Bilingual", "desc": "Complete Persian and English interface with full RTL support; your language choice is remembered." },
-        { "title": "Dark & light mode", "desc": "Dark theme is on by default and your choice is saved for your next visit." },
-        { "title": "No install, no sign-up", "desc": "No account or extension needed — just open the page and start styling." }
-      ],
-      "aboutKicker": "About",
-      "aboutTitle": "About VOID",
-      "aboutP1": "VOID is a small collection of gaming tools built around one simple idea: personalizing your in-game name and style should be fast, free and painless. Instead of crowded ad-covered sites, you get three clean, focused tools that each do exactly one job well.",
-      "aboutP2": "All three tools run entirely in your browser; no text, color or setting ever leaves your device. The interface is bilingual (Persian/English), works well on mobile and desktop, and the pages are plain static HTML — meaning you can host this very folder on any static host, including GitHub Pages, by simply uploading it.",
-      "creatorKicker": "Creator",
-      "creatorTitle": "Creator",
-      "creatorName": "AmirHassan Hosseini",
-      "creatorDesc": "Designer and developer of VOID. This build is made with plain HTML, CSS and JavaScript — no frameworks, no build step — so hosting it on GitHub Pages is as simple as uploading the folder."
+      "cardRanksDesc": "Ready-made formats for all 26 IRMC server ranks — from Owner to Surena — with live preview; type a username to replace Name and copy each rank's RGB/HEX code.",
+      "cardOpen": "Open tool"
     },
     "fonts": {
       "title": "Unicode Font Generator",
@@ -260,7 +228,7 @@
       "badHex": "Invalid hex was corrected.",
       "presetApplied": "Preset applied."
     },
-    "footer": { "copyright": "© VOID — Created by AmirHassan Hosseini" },
+    "footer": { "copyright": "© VOID" },
     "styles": {
       "bold": "Bold", "italic": "Italic", "boldItalic": "Bold Italic",
       "sans": "Sans", "sansBold": "Sans Bold", "sansItalic": "Sans Italic", "sansBoldItalic": "Sans Bold Italic",
@@ -301,10 +269,12 @@
     { "id": "gold", "colors": ["#FFF3B0", "#FFC400", "#996F00"] }
   ],
   "rankList": [
+    { "id": "owner", "group": "highranks", "label": "Owner", "code": "&#5A009B&lO&#6800B3&lW&#7600CB&lN&#8300E2&lE&#9100FA&lR &#9100FAName" },
+    { "id": "techleader", "group": "highranks", "label": "TechLeader", "code": "&#2B4AFF&lT&#2759FF&lE&#2268FF&lC&#1E77FF&lH&7-&#1695FF&lL&#11A4FF&lE&#0DB3FF&lA&#09C2FF&lD&#04D1FF&lE&#00E0FF&lR &#00E0FFName" },
     { "id": "director", "group": "highranks", "label": "Director", "code": "&#000977&lD&#000c8a&lI&#000f9d&lR&#0012b1&lE&#0016c4&lC&#0019d8&lT&#001ceb&lO&#0020ff&lR &#0020ffName" },
     { "id": "cheif", "group": "highranks", "label": "CHEIF", "code": "&#797000&lC&#8c7f00&lH&#9f8e00&lI&#b29d00&lE&#c6ad00&lF &#c6ad00Name" },
     { "id": "overseer", "group": "highranks", "label": "OVERSEER", "code": "&#FF3400&lO&#FF4000&lV&#FF4B00&lE&#FF5700&lR&#FF6300&lS&#FF6F00&lE&#FF7A00&lE&#FF8600&lR &#FF8600Name" },
-    { "id": "manager", "group": "highranks", "label": "MANAGER", "code": "&#0C5400&lM&#0F6600&lA&#117800&lN&#148A00&lA&#169B00&lG&#19AD00&lE&#1BBF00&lR &#1BBF00Name" },
+    { "id": "manager", "group": "highranks", "label": "MANAGER", "code": "&#A141D0&lM&#A44AD8&lA&#A652E0&lN&#A95BE8&lA&#AB64EF&lG&#AE6CF7&lE&#B075FF&lR &#B075FFName" },
     { "id": "supervisor", "group": "highranks", "label": "SUPERVISOR", "code": "&#0089b0&lS&#0090b7&lU&#0097be&lP&#009ec6&lE&#00a5cd&lR&#00acd4&lV&#00b3dc&lI&#00bae3&lS&#00c1ea&lO&#00c8f2&lR &#00c8f2Name" },
     { "id": "headadmin", "group": "admins", "label": "HeadAdmin", "code": "&#3b444b&lH&7-&#cc0605&lADMIN &#cc0605Name" },
     { "id": "sradmin", "group": "admins", "label": "SrAdmin", "code": "&#ffff00&lSR&7-&#cc0605&lADMIN &#cc0605Name" },

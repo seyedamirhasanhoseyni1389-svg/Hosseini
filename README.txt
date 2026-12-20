@@ -36,7 +36,7 @@
   data.json همیشه network-first هستند تا محتوای تازه ببینید.
 
 فایل‌ها:
-- index.html            صفحه‌ی اصلی (خانه / درباره / سازنده)
+- index.html            صفحه‌ی اصلی (ابزارها و لینک‌های سریع)
 - fonts.html            فونت‌ساز یونیکد (۵۲ استایل)
 - minecraft.html        نام گرادیانی ماینکرفت
 - ranks.html            رنک‌های IRMC — ۵ دسته: HighRanks / ADMINS / Mod /
@@ -86,7 +86,7 @@ Install as an app (PWA):
   data.json are network-first so you always see fresh content.
 
 Files:
-- index.html            home page (home / about / creator)
+- index.html            home page (tools & quick links)
 - fonts.html            Unicode font maker (52 styles)
 - minecraft.html        gradient Minecraft nickname
 - ranks.html            IRMC ranks — 5 groups: HighRanks / ADMINS / Mod /
@@ -100,4 +100,4 @@ Files:
 - icon-512.png          PWA icon (+ maskable)
 - apple-touch-icon.png  iOS home screen icon
 
-© VOID — Created by AmirHassan Hosseini
+© VOID

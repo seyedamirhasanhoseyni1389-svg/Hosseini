@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '3'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '4'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -797,12 +797,84 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     }
 
+    /* ---- decorative background particles that flee from the cursor ---- */
+    function initParticles() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var canvas = document.createElement('canvas');
+      canvas.className = 'fx-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      var W = 0, H = 0;
+      var DPR = Math.min(window.devicePixelRatio || 1, 2);
+      var dots = [];
+      var mouse = { x: -9999, y: -9999 };
+      var R = 110; /* flee radius, px */
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        var want = Math.max(30, Math.min(90, Math.round((W * H) / 16000)));
+        while (dots.length > want) dots.pop();
+        while (dots.length < want) {
+          dots.push({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+            r: 0.8 + Math.random() * 1.6, a: 0.2 + Math.random() * 0.45
+          });
+        }
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, W, H);
+        var light = document.documentElement.getAttribute('data-theme') === 'light';
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          var dx = d.x - mouse.x, dy = d.y - mouse.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < R && dist > 0.001) {
+            var f = (1 - dist / R) * 1.7;
+            d.vx += (dx / dist) * f;
+            d.vy += (dy / dist) * f;
+          }
+          d.vx = d.vx * 0.94 + (Math.random() - 0.5) * 0.02;
+          d.vy = d.vy * 0.94 + (Math.random() - 0.5) * 0.02;
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < -12) d.x = W + 12; else if (d.x > W + 12) d.x = -12;
+          if (d.y < -12) d.y = H + 12; else if (d.y > H + 12) d.y = -12;
+          ctx.globalAlpha = Math.min(1, d.a + (dist < R ? (1 - dist / R) * 0.35 : 0));
+          ctx.fillStyle = light ? 'rgba(124, 58, 237, 0.8)' : 'rgba(255, 255, 255, 0.9)';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(step);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      document.addEventListener('mouseleave', function () { mouse.x = -9999; mouse.y = -9999; });
+      window.addEventListener('touchmove', function (e) {
+        if (e.touches && e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+      }, { passive: true });
+      resize();
+      requestAnimationFrame(step);
+    }
+
     /* ---- init ---- */
     function init() {
       document.documentElement.setAttribute('data-theme', theme);
       applyI18n();
       refreshThemeBtn();
       initNav();
+      initParticles();
       $('#lang-toggle').addEventListener('click', function () { setLang(lang === 'fa' ? 'en' : 'fa'); });
       $('#theme-toggle').addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
       initTilt();

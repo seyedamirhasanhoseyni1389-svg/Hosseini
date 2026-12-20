@@ -1,9 +1,9 @@
 /* VOID service worker — PWA offline support (GitHub Pages / any static host).
    Bump CACHE + the ?v= values below whenever style.css / script.js change. */
-var CACHE = 'void-v3';
+var CACHE = 'void-v4';
 var CORE = [
   './', './index.html', './fonts.html', './minecraft.html', './ranks.html',
-  './style.css?v=3', './script.js?v=3', './data.json', './manifest.json',
+  './style.css?v=4', './script.js?v=4', './data.json', './manifest.json',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 
