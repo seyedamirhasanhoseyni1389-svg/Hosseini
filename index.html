@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07050d">
@@ -67,6 +67,12 @@
       </a>
     </div>
     <p class="hero-hint" data-i18n="home.ctaHint">همه‌چیز در مرورگر خود شما اجرا می‌شود</p>
+    <div class="hero-chips" id="hero-chips" aria-hidden="true">
+      <span class="chip glass chip-u">ＶＯＩＤ</span>
+      <span class="chip glass" data-sample></span>
+      <span class="chip glass" data-sample></span>
+      <span class="chip glass" data-sample></span>
+    </div>
     <div class="stats">
       <div class="glass stat"><b>52</b><span data-i18n="home.stats.0.label">استایل یونیکد</span></div>
       <div class="glass stat"><b>8</b><span data-i18n="home.stats.1.label">پریست گرادیان</span></div>
@@ -100,6 +106,12 @@
       </a>
     </div>
   </section>
+
+  <section class="section container rank-strip">
+    <span class="kicker" data-i18n="home.stripKicker">نمایش زنده</span>
+    <h2 class="section-title" data-i18n="home.stripTitle">رنک‌های سرور IRMC</h2>
+    <div class="rank-marquee" aria-hidden="true"><div class="marquee-track" id="rank-strip-track"></div></div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -110,6 +122,6 @@
 </footer>
 
 <div id="toast-root" aria-live="polite"></div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

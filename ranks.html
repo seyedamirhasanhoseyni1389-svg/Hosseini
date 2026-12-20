@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07050d">
@@ -49,6 +49,9 @@
 
 <main>
   <section class="page-hero container">
+    <div class="ranks-hero">
+      <img src="iran-minecraft.jpg" alt="Iran Minecraft" width="640" height="640">
+    </div>
     <span class="kicker">VOID</span>
     <h1 data-i18n="ranksPage.title">رنک‌های IRMC</h1>
     <p data-i18n="ranksPage.subtitle">فرمت آماده‌ی رنک‌های سرور IRMC با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود، بعد کد RGB/HEX هر رنک را کپی کنید.</p>
@@ -109,12 +112,49 @@
   </div>
 </footer>
 
+<button id="add-rank-fab" class="fab-add" type="button" data-i18n-aria="ranksPage.addRank" aria-label="افزودن رنک دلخواه" title="+">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div id="rank-modal" class="modal-overlay" hidden>
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="rank-modal-title">
+    <div class="modal-head">
+      <h3 id="rank-modal-title" data-i18n="ranksPage.addRankTitle">افزودن رنک دلخواه</h3>
+      <button id="rank-close-btn" class="modal-x" type="button" aria-label="Close">&times;</button>
+    </div>
+    <label class="modal-field">
+      <span data-i18n="ranksPage.categoryLabel">کتگوری</span>
+      <select id="rank-cat" class="input">
+        <option value="highranks">HighRanks</option>
+        <option value="admins">ADMINS</option>
+        <option value="mods">Mod</option>
+        <option value="helpers">Helper</option>
+        <option value="member">Member Ranks</option>
+      </select>
+    </label>
+    <label class="modal-field">
+      <span data-i18n="ranksPage.rankNameLabel">اسم رنک</span>
+      <input id="rank-label" class="input" type="text" data-i18n-ph="ranksPage.rankNamePlaceholder" placeholder="مثلاً VIP" autocomplete="off">
+    </label>
+    <label class="modal-field">
+      <span data-i18n="ranksPage.codeLabel">کد ماینکرفت</span>
+      <textarea id="rank-code" class="input mc-code" rows="3" data-i18n-ph="ranksPage.codePlaceholder" placeholder="&amp;#ff9900&amp;lVIP &amp;7Name"></textarea>
+      <p class="hint" data-i18n="ranksPage.codeHint">فرمت &amp;#RRGGBB و کدهای &amp;l &amp;7 &amp;f پشتیبانی می‌شود؛ «Name» با نامی که بالای صفحه نوشتی جایگزین می‌شود.</p>
+    </label>
+    <div class="modal-preview"><span class="muted" data-i18n="ranksPage.previewLabel">پیش‌نمایش:</span><span id="rank-modal-preview"></span></div>
+    <div class="modal-actions">
+      <button id="rank-add-btn" type="button" class="btn btn-primary" data-i18n="ranksPage.addBtn">افزودن رنک</button>
+      <button id="rank-cancel-btn" type="button" class="btn btn-ghost" data-i18n="ranksPage.cancelBtn">انصراف</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast-root" aria-live="polite"></div>
 <script>
 /* Embedded rank data — the ranks page renders from here, so it works even if
    data.json is stale, partially replaced or unreachable. Keep in sync with the
    "rankList" array in data.json (a Node test checks they stay identical). */
-window.VOID_VERSION = '4';
+window.VOID_VERSION = '5';
 /* Page strings live here too, so the ranks page renders correctly even when
    data.json cannot be fetched (file:// or broken upload). Mirrors data.json. */
 window.VOID_FALLBACK_I18N = {
@@ -137,7 +177,22 @@ window.VOID_FALLBACK_I18N = {
       "groupMember": "Member Ranks",
       "copyAll": "کپی همه‌ی کدها",
       "empty": "هیچ رنکی برای نمایش پیدا نشد.",
-      "countText": "{n} رنک"
+      "countText": "{n} رنک",
+      "addRank": "افزودن رنک دلخواه",
+      "addRankTitle": "افزودن رنک دلخواه",
+      "categoryLabel": "کتگوری",
+      "rankNameLabel": "اسم رنک",
+      "rankNamePlaceholder": "مثلاً VIP",
+      "codeLabel": "کد ماینکرفت",
+      "codePlaceholder": "&#ff9900&lVIP &7Name",
+      "codeHint": "فرمت &#RRGGBB و کدهای &l &7 &f پشتیبانی می‌شود؛ «Name» با نامی که بالای صفحه نوشتی جایگزین می‌شود.",
+      "previewLabel": "پیش‌نمایش:",
+      "addBtn": "افزودن رنک",
+      "cancelBtn": "انصراف",
+      "needLabelCode": "اسم رنک و کد را بنویس.",
+      "rankAdded": "رنک دلخواه اضافه شد!",
+      "rankDeleted": "رنک دلخواه حذف شد.",
+      "delRank": "حذف این رنک دلخواه"
     },
     "toast": { "copied": "در حافظه‌ی کپی ذخیره شد!", "copyFail": "کپی ناموفق بود — دستی انتخاب و کپی کنید." },
     "footer": { "copyright": "© VOID" }
@@ -161,7 +216,22 @@ window.VOID_FALLBACK_I18N = {
       "groupMember": "Member Ranks",
       "copyAll": "Copy all codes",
       "empty": "No ranks found to display.",
-      "countText": "{n} ranks"
+      "countText": "{n} ranks",
+      "addRank": "Add a custom rank",
+      "addRankTitle": "Add a custom rank",
+      "categoryLabel": "Category",
+      "rankNameLabel": "Rank name",
+      "rankNamePlaceholder": "e.g. VIP",
+      "codeLabel": "Minecraft code",
+      "codePlaceholder": "&#ff9900&lVIP &7Name",
+      "codeHint": "Supports &#RRGGBB plus &l &7 &f codes; “Name” is replaced by the username typed above.",
+      "previewLabel": "Preview:",
+      "addBtn": "Add rank",
+      "cancelBtn": "Cancel",
+      "needLabelCode": "Please type a rank name and a code.",
+      "rankAdded": "Custom rank added!",
+      "rankDeleted": "Custom rank removed.",
+      "delRank": "Delete this custom rank"
     },
     "toast": { "copied": "Copied to clipboard!", "copyFail": "Copy failed — select and copy manually." },
     "footer": { "copyright": "© VOID" }
@@ -196,6 +266,6 @@ window.VOID_RANKS = [
   { "id": "surena", "group": "member", "label": "Surena", "code": "&#ff9900&lSURENA &7Name" }
 ];
 </script>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

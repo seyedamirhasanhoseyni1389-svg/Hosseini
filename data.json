@@ -16,7 +16,7 @@
       "stats": [
         { "v": "52", "label": "استایل یونیکد" },
         { "v": "8", "label": "پریست گرادیان" },
-        { "v": "24", "label": "رنک IRMC" },
+        { "v": "26", "label": "رنک IRMC" },
         { "v": "0", "label": "ردیاب و تبلیغ" }
       ],
       "toolsKicker": "ابزارها",
@@ -28,7 +28,9 @@
       "cardMinecraftDesc": "نام ماینکرفت با گرادیان ۲ تا ۱۰ رنگ، ۸ پریست آماده، فرمت‌های §l §o §n §m §k و خروجی &#RRGGBB برای پلاگین‌هایی مثل /nickname.",
       "cardRanksTitle": "رنک‌های IRMC",
       "cardRanksDesc": "فرمت آماده‌ی ۲۶ رنک سرور IRMC — از Owner تا Surena — با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود و کد RGB/HEX هر رنک را کپی کنید.",
-      "cardOpen": "باز کردن ابزار"
+      "cardOpen": "باز کردن ابزار",
+      "stripKicker": "نمایش زنده",
+      "stripTitle": "رنک‌های سرور IRMC"
     },
     "fonts": {
       "title": "فونت‌ساز یونیکد",
@@ -94,7 +96,22 @@
       "groupMember": "Member Ranks",
       "copyAll": "کپی همه‌ی کدها",
       "empty": "هیچ رنکی برای نمایش پیدا نشد.",
-      "countText": "{n} رنک"
+      "countText": "{n} رنک",
+      "addRank": "افزودن رنک دلخواه",
+      "addRankTitle": "افزودن رنک دلخواه",
+      "categoryLabel": "کتگوری",
+      "rankNameLabel": "اسم رنک",
+      "rankNamePlaceholder": "مثلاً VIP",
+      "codeLabel": "کد ماینکرفت",
+      "codePlaceholder": "&#ff9900&lVIP &7Name",
+      "codeHint": "فرمت &#RRGGBB و کدهای &l &7 &f پشتیبانی می‌شود؛ «Name» با نامی که بالای صفحه نوشتی جایگزین می‌شود.",
+      "previewLabel": "پیش‌نمایش:",
+      "addBtn": "افزودن رنک",
+      "cancelBtn": "انصراف",
+      "needLabelCode": "اسم رنک و کد را بنویس.",
+      "rankAdded": "رنک دلخواه اضافه شد!",
+      "rankDeleted": "رنک دلخواه حذف شد.",
+      "delRank": "حذف این رنک دلخواه"
     },
     "toast": {
       "copied": "در حافظه‌ی کپی ذخیره شد!",
@@ -152,7 +169,9 @@
       "cardMinecraftDesc": "2–10 gradient colors, 8 ready presets, §l §o §n §m §k formats and &#RRGGBB output for plugins like /nickname.",
       "cardRanksTitle": "IRMC Ranks",
       "cardRanksDesc": "Ready-made formats for all 26 IRMC server ranks — from Owner to Surena — with live preview; type a username to replace Name and copy each rank's RGB/HEX code.",
-      "cardOpen": "Open tool"
+      "cardOpen": "Open tool",
+      "stripKicker": "Live preview",
+      "stripTitle": "IRMC server ranks"
     },
     "fonts": {
       "title": "Unicode Font Generator",
@@ -218,7 +237,22 @@
       "groupMember": "Member Ranks",
       "copyAll": "Copy all codes",
       "empty": "No ranks found to display.",
-      "countText": "{n} ranks"
+      "countText": "{n} ranks",
+      "addRank": "Add a custom rank",
+      "addRankTitle": "Add a custom rank",
+      "categoryLabel": "Category",
+      "rankNameLabel": "Rank name",
+      "rankNamePlaceholder": "e.g. VIP",
+      "codeLabel": "Minecraft code",
+      "codePlaceholder": "&#ff9900&lVIP &7Name",
+      "codeHint": "Supports &#RRGGBB plus &l &7 &f codes; “Name” is replaced by the username typed above.",
+      "previewLabel": "Preview:",
+      "addBtn": "Add rank",
+      "cancelBtn": "Cancel",
+      "needLabelCode": "Please type a rank name and a code.",
+      "rankAdded": "Custom rank added!",
+      "rankDeleted": "Custom rank removed.",
+      "delRank": "Delete this custom rank"
     },
     "toast": {
       "copied": "Copied to clipboard!",

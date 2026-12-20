@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '4'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '5'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -695,11 +695,29 @@
       // split/join instead of replace() so "$" in a username can never inject patterns
       return uname ? r.code.split('Name').join(uname) : r.code;
     }
+    /* user-made custom ranks (localStorage) — appended after the built-in list */
+    var CUSTOM_LS = 'void-custom-ranks';
+    function loadCustomRanks() {
+      try {
+        var arr = JSON.parse(localStorage.getItem(CUSTOM_LS) || '[]');
+        if (!Array.isArray(arr)) return [];
+        return arr.filter(function (r) { return r && r.id && r.label && r.code; }).map(function (r) {
+          return { id: String(r.id), group: String(r.group || 'highranks'), label: String(r.label), code: String(r.code), custom: true };
+        });
+      } catch (e) { return []; }
+    }
+    function saveCustomRanks(list) {
+      try {
+        localStorage.setItem(CUSTOM_LS, JSON.stringify(list.map(function (r) {
+          return { id: r.id, group: r.group, label: r.label, code: r.code };
+        })));
+      } catch (e) { /* storage blocked — custom ranks just won't persist */ }
+    }
     function ranksSource() {
-      // ranks are embedded in ranks.html (window.VOID_RANKS); data.json rankList is the fallback.
-      // This way the 24 ranks can never disappear, even with a stale or partial data.json.
-      if (window.VOID_RANKS && window.VOID_RANKS.length) return window.VOID_RANKS;
-      return (DATA && DATA.rankList) || [];
+      // built-ins are embedded in ranks.html (window.VOID_RANKS); data.json rankList is the fallback.
+      // This way the built-in ranks can never disappear, even with a stale or partial data.json.
+      var base = (window.VOID_RANKS && window.VOID_RANKS.length) ? window.VOID_RANKS : ((DATA && DATA.rankList) || []);
+      return base.concat(loadCustomRanks());
     }
     function fillMcSpans(container, code) {
       CORE.parseMcString(code).forEach(function (sp) {
@@ -713,6 +731,49 @@
         container.appendChild(s);
       });
     }
+    /* "+" button + modal: ask for category / rank name / code, then store it in localStorage */
+    function initRankModal() {
+      var fab = $('#add-rank-fab'), overlay = $('#rank-modal');
+      if (!fab || !overlay) return;
+      var cat = $('#rank-cat'), label = $('#rank-label'), code = $('#rank-code');
+      var prev = $('#rank-modal-preview'), addBtn = $('#rank-add-btn');
+      var cancelBtn = $('#rank-cancel-btn'), closeBtn = $('#rank-close-btn');
+      function renderPreview() {
+        prev.innerHTML = '';
+        fillMcSpans(prev, code.value.trim() || '&#a855f7&lSample &7Name');
+      }
+      function openModal() {
+        overlay.hidden = false;
+        renderPreview();
+        label.focus();
+      }
+      function closeModal() { overlay.hidden = true; }
+      function addCustom() {
+        var lab = label.value.trim(), cod = code.value.trim();
+        if (!lab || !cod) { toast(t('ranksPage.needLabelCode')); return; }
+        var list = loadCustomRanks();
+        list.push({
+          id: 'custom-' + Date.now().toString(36),
+          group: RANK_SECTIONS.some(function (s) { return s.key === cat.value; }) ? cat.value : 'highranks',
+          label: lab,
+          code: cod // keep the raw code; rankCode() bakes the username in at render time
+        });
+        saveCustomRanks(list);
+        label.value = '';
+        code.value = '';
+        renderRanks();
+        closeModal();
+        toast(t('ranksPage.rankAdded'));
+      }
+      fab.addEventListener('click', openModal);
+      cancelBtn.addEventListener('click', closeModal);
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+      code.addEventListener('input', renderPreview);
+      addBtn.addEventListener('click', addCustom);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+    }
+
     function initRanks() {
       var nameIn = $('#rank-name'), copyAll = $('#copy-all-ranks');
       if (!nameIn || !copyAll) return;
@@ -725,6 +786,7 @@
         copyText(all, t('ranksPage.copyAll') + ' \u2014 ' + t('toast.copied'));
       });
       renderRanks();
+      initRankModal();
     }
     var RANK_SECTIONS = [
       { key: 'highranks', sel: '#ranks-highranks' },
@@ -752,8 +814,10 @@
         var card = document.createElement('div');
         card.className = 'glass glow-hover rank-card';
         card.innerHTML =
-          '<div class="rank-head"><span class="rank-name"></span>' +
-          '<button type="button" class="copy-btn">' + ICON_COPY + '<span class="copy-label"></span></button></div>' +
+          '<div class="rank-head"><span class="rank-name"></span><span class="rank-actions">' +
+          '<button type="button" class="copy-btn">' + ICON_COPY + '<span class="copy-label"></span></button>' +
+          (r.custom ? '<button type="button" class="del-rank">&times;</button>' : '') +
+          '</span></div>' +
           '<div class="rank-preview"></div>' +
           '<div class="rank-code" title="click to select the whole code"></div>';
         card.querySelector('.rank-name').textContent = r.label;
@@ -765,6 +829,15 @@
         card.querySelector('.rank-code').textContent = code;
         // each button closes over ITS OWN rank's code — copy always matches the clicked card
         btn.addEventListener('click', function () { copyText(code, r.label + ' \u2014 ' + t('toast.copied')); });
+        if (r.custom) {
+          var del = card.querySelector('.del-rank');
+          del.setAttribute('aria-label', t('ranksPage.delRank') + ' \u2014 ' + r.label);
+          del.addEventListener('click', function () {
+            saveCustomRanks(loadCustomRanks().filter(function (x) { return x.id !== r.id; }));
+            renderRanks();
+            toast(t('ranksPage.rankDeleted'));
+          });
+        }
         (grids[r.group] || grids.highranks).appendChild(card);
       });
       if (!list.length) {
@@ -775,6 +848,34 @@
       }
       var countEl = $('#rank-count');
       if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(list.length));
+    }
+
+    /* ---- home page extras: live sample chips + scrolling strip of all ranks ---- */
+    function initHome() {
+      var chips = $('#hero-chips');
+      if (chips) {
+        var samples = [
+          '&#a855f7&lS&#8b5cf6&lT&#22d3ee&lE&#22d3ee&lV&#22d3ee&lE &#22d3eeSteve',
+          '&#cc0605&lADMIN &#cc0605Steve',
+          '&#37ff00&lHELPER &fSteve'
+        ];
+        $$('.chip[data-sample]', chips).forEach(function (el, i) {
+          if (samples[i]) { el.innerHTML = ''; fillMcSpans(el, samples[i]); }
+        });
+      }
+      var track = $('#rank-strip-track');
+      if (track) {
+        track.innerHTML = '';
+        var list = (DATA && DATA.rankList && DATA.rankList.length) ? DATA.rankList : (window.VOID_RANKS || []);
+        for (var pass = 0; pass < 2; pass++) {
+          list.forEach(function (r) {
+            var s = document.createElement('span');
+            s.className = 'marquee-item';
+            fillMcSpans(s, r.code);
+            track.appendChild(s);
+          });
+        }
+      }
     }
 
     /* ---- mobile navigation (hamburger) ---- */
@@ -879,6 +980,7 @@
       $('#theme-toggle').addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
       initTilt();
       var page = document.body.getAttribute('data-page');
+      if (page === 'home') initHome();
       if (page === 'fonts') initFonts();
       if (page === 'minecraft') initMinecraft();
       if (page === 'ranks') initRanks();

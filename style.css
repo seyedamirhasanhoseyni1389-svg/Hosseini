@@ -426,6 +426,76 @@ img, svg { max-width: 100%; height: auto; }
 .fatal h2 { color: var(--danger); margin-bottom: 10px; }
 .fatal p { color: var(--muted); max-width: 460px; font-family: monospace; direction: ltr; }
 
+/* ---------- ranks hero image (Iran Minecraft logo) ---------- */
+.ranks-hero { display: flex; justify-content: center; margin-top: 4px; }
+.ranks-hero img {
+  width: clamp(150px, 26vw, 210px); aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 24px; border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 18px 55px rgba(124, 58, 237, 0.35), 0 0 0 6px rgba(168, 85, 247, 0.09);
+  background: #14101f;
+}
+
+/* ---------- floating add-rank button + modal ---------- */
+.fab-add {
+  position: fixed; left: 18px; bottom: 18px; z-index: 80;
+  width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.5);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.fab-add:hover { transform: scale(1.09) rotate(90deg); box-shadow: 0 18px 42px rgba(124, 58, 237, 0.65); }
+.fab-add:active { transform: scale(0.96); }
+.fab-add svg { width: 26px; height: 26px; }
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 90; padding: 18px;
+  background: rgba(6, 4, 14, 0.62); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+  display: grid; place-items: center;
+}
+.modal-overlay[hidden] { display: none; }
+.modal { width: min(500px, 100%); max-height: 88vh; overflow: auto; padding: 22px; border-radius: 22px; display: flex; flex-direction: column; gap: 14px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-head h3 { font-size: 1.15rem; font-weight: 800; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.modal-x { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--card-border); background: transparent; color: var(--text); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+.modal-x:hover { border-color: var(--danger); color: var(--danger); }
+.modal-field { display: flex; flex-direction: column; gap: 7px; margin-top: 0; font-size: 0.92rem; font-weight: 600; }
+.modal-field .hint { margin-top: 2px; font-weight: 400; }
+.modal textarea.mc-code, textarea.mc-code { direction: ltr; text-align: left; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.9rem; resize: vertical; }
+.modal-preview {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 12px 14px; border-radius: 14px; min-height: 46px;
+  background: rgba(255, 255, 255, 0.04); border: 1px dashed var(--card-border);
+  direction: ltr; text-align: left; font-family: 'Consolas', 'Courier New', monospace; font-size: 1rem;
+}
+.modal-preview .muted { color: var(--muted); font-size: 0.85rem; direction: rtl; }
+.modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.rank-actions { display: inline-flex; align-items: center; gap: 8px; }
+.del-rank {
+  width: 30px; height: 30px; border-radius: 9px; border: none; cursor: pointer;
+  background: rgba(239, 68, 68, 0.14); color: #ef4444; font-size: 1rem; line-height: 1;
+  display: grid; place-items: center; transition: background 0.18s ease, transform 0.18s ease;
+}
+.del-rank:hover { background: rgba(239, 68, 68, 0.28); transform: scale(1.06); }
+
+/* ---------- home: hero sample chips + scrolling rank strip ---------- */
+.hero-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+.hero-chips .chip { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 1rem; direction: ltr; }
+.chip-u { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 0.12em; }
+.rank-strip { margin-top: 10px; }
+.rank-marquee {
+  overflow: hidden; margin-top: 18px; padding-block: 4px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; align-items: center; gap: 38px; width: max-content; direction: ltr; animation: void-marquee 45s linear infinite; }
+.rank-marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; font-size: 1.02rem; white-space: nowrap; }
+@keyframes void-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: 100%; justify-content: center; }
+  .fab-add:hover { transform: none; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 920px) {
   .mc-layout { grid-template-columns: 1fr; }
