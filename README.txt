@@ -90,9 +90,13 @@ Files:
 - fonts.html            Unicode font maker (52 styles)
 - minecraft.html        gradient Minecraft nickname
 - ranks.html            IRMC ranks — 5 groups: HighRanks / ADMINS / Mod /
-                        Helper / Member Ranks (live preview + RGB/HEX copy)
+                        Helper / Member Ranks (live preview + RGB/HEX copy,
+                        hero logo, "+" button to add your own custom ranks)
+- iran-minecraft.png    transparent IRMC logo at the top of the ranks page
+                        (spins 30° on hover)
 - style.css             styles (dark/light, glass, mobile menu, responsive)
-- script.js             logic (bilingual, theme, unicode + gradient engine)
+- script.js             logic (bilingual, theme, unicode + gradient engine,
+                        custom ranks, rank marquee, particles)
 - data.json             fa/en strings, styles, presets, ranks
 - manifest.json         PWA manifest (icons, name, standalone display)
 - sw.js                 offline service worker

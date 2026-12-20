@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '5'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '6'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -850,31 +850,24 @@
       if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(list.length));
     }
 
-    /* ---- home page extras: live sample chips + scrolling strip of all ranks ---- */
+    /* ---- home page extras: seamless scrolling strip of all ranks (Name shown as IRMC) ---- */
     function initHome() {
-      var chips = $('#hero-chips');
-      if (chips) {
-        var samples = [
-          '&#a855f7&lS&#8b5cf6&lT&#22d3ee&lE&#22d3ee&lV&#22d3ee&lE &#22d3eeSteve',
-          '&#cc0605&lADMIN &#cc0605Steve',
-          '&#37ff00&lHELPER &fSteve'
-        ];
-        $$('.chip[data-sample]', chips).forEach(function (el, i) {
-          if (samples[i]) { el.innerHTML = ''; fillMcSpans(el, samples[i]); }
-        });
-      }
       var track = $('#rank-strip-track');
-      if (track) {
-        track.innerHTML = '';
-        var list = (DATA && DATA.rankList && DATA.rankList.length) ? DATA.rankList : (window.VOID_RANKS || []);
-        for (var pass = 0; pass < 2; pass++) {
-          list.forEach(function (r) {
-            var s = document.createElement('span');
-            s.className = 'marquee-item';
-            fillMcSpans(s, r.code);
-            track.appendChild(s);
-          });
-        }
+      if (!track) return;
+      track.innerHTML = '';
+      var list = (DATA && DATA.rankList && DATA.rankList.length) ? DATA.rankList : (window.VOID_RANKS || []);
+      // two identical groups + item margins => translateX(-50%) loops perfectly:
+      // ranks leave on the left and re-enter from the right without a jump
+      for (var pass = 0; pass < 2; pass++) {
+        var group = document.createElement('div');
+        group.className = 'marquee-group';
+        list.forEach(function (r) {
+          var s = document.createElement('span');
+          s.className = 'marquee-item';
+          fillMcSpans(s, r.code.split('Name').join('IRMC'));
+          group.appendChild(s);
+        });
+        track.appendChild(group);
       }
     }
 

@@ -1,10 +1,10 @@
 /* VOID service worker — PWA offline support (GitHub Pages / any static host).
    Bump CACHE + the ?v= values below whenever style.css / script.js change. */
-var CACHE = 'void-v5';
+var CACHE = 'void-v6';
 var CORE = [
   './', './index.html', './fonts.html', './minecraft.html', './ranks.html',
-  './style.css?v=5', './script.js?v=5', './data.json', './manifest.json',
-  './iran-minecraft.jpg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
+  './style.css?v=6', './script.js?v=6', './data.json', './manifest.json',
+  './iran-minecraft.png', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', function (e) {
