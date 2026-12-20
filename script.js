@@ -6,6 +6,13 @@
 (function () {
   'use strict';
 
+  /* weak-device mode: old laptops / low-end phones get heavy GPU blurs stripped */
+  try {
+    var lowCores = (navigator.hardwareConcurrency || 8) <= 2;
+    var lowMem = (navigator.deviceMemory || 4) <= 2;
+    if (lowCores || lowMem) document.documentElement.classList.add('perf-low');
+  } catch (e) { /* old browsers: keep everything on */ }
+
   /* ---------------- helpers to build character maps ---------------- */
   function cp(base) { // uppercase A-Z from codepoint base
     var m = {};
@@ -320,7 +327,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '9'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '10'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; window.voidDataLoaded = true; document.dispatchEvent(new Event('void:data')); init(); })
       .catch(function () {
@@ -876,20 +883,77 @@
         });
         track.appendChild(group);
       }
-      /* px-measured loop point: immune to any percentage-width quirk, so the
-         strip can never blank out near the seam (ranks keep cycling forever) */
-      function setMarqueeHalf() {
+      /* rAF-driven loop instead of a CSS keyframe: works on old laptops and
+         low-end phones, auto-slows on weak GPUs and drops to a cheap stepped
+         scroll when frames are hopeless. Tab hidden → paused (saves battery). */
+      function measure() {
         var g = track.querySelector('.marquee-group');
-        if (!g) return;
+        if (!g) return 0;
         var w = Math.round(g.getBoundingClientRect().width);
         if (w > 0) track.style.setProperty('--marquee-half', '-' + w + 'px');
+        return w;
       }
-      setMarqueeHalf();
-      setTimeout(setMarqueeHalf, 400);
-      setTimeout(setMarqueeHalf, 1500);
-      window.addEventListener('resize', setMarqueeHalf);
-      var ipBtn = $('#copy-ts-ip');
-      if (ipBtn) ipBtn.addEventListener('click', function () { copyText('light-ts70.ir', t('toast.copied')); });
+      var half = measure(), pos = 0, last = performance.now();
+      var fpsAcc = 0, fpsN = 0;
+      var slow = document.documentElement.classList.contains('perf-low') ? 0.55 : 1;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; /* static strip */
+      track.classList.add('mq-js'); /* disables the CSS keyframe; rAF owns the transform */
+      function stepped() { /* fallback for very old hardware: jump every 3.2s */
+        setInterval(function () {
+          if (document.hidden) return;
+          pos -= half || 240;
+          if (half && -pos >= half) pos += half;
+          track.style.transform = 'translate3d(' + pos + 'px,0,0)';
+        }, 3200);
+      }
+      function frame(now) {
+        var dt = Math.min(now - last, 100);
+        last = now;
+        if (!document.hidden && half > 0) {
+          pos -= 42 * slow * dt / 1000;
+          if (-pos >= half) pos += half;
+          track.style.transform = 'translate3d(' + pos + 'px,0,0)';
+        }
+        if (!document.hidden) { /* fps watchdog */
+          fpsAcc += dt; fpsN++;
+          if (fpsN >= 48) {
+            var avg = fpsAcc / fpsN;
+            if (avg > 55) { stepped(); return; }               /* < ~18fps → stepped mode */
+            if (avg > 30) slow = Math.max(slow * 0.55, 0.25);  /* smooth but slower */
+            fpsAcc = 0; fpsN = 0;
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      setTimeout(measure, 400);
+      setTimeout(measure, 1500);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      window.addEventListener('resize', function () { half = measure(); });
+    }
+
+    /* ---- footer connect cards (Telegram + IranMinecraft site) on every page ---- */
+    function initFooter() {
+      var slot = $('#footer-connect');
+      if (!slot || slot.dataset.done) return;
+      slot.dataset.done = '1';
+      slot.innerHTML =
+        '<div class="connect-grid">' +
+        '<a class="glass connect-card" href="https://t.me/+ofdb_pUc-VFjMDA0" target="_blank" rel="noopener">' +
+        '<svg class="connect-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91 1.177-1.227 5.204-4.982 5.204-4.982.147-.139.33-.299.242-.475-.095-.18-.338-.155-.543-.096-.26.075-3.72 2.365-5.26 3.378-.384.253-.734.39-1.03.38-.417-.012-1.204-.232-1.793-.424-.72-.235-1.293-.36-1.245-.76.025-.208.312-.422.869-.64 3.404-1.484 5.674-2.464 6.808-2.94 3.252-1.352 3.926-1.587 4.36-1.594z"/></svg>' +
+        '<div class="connect-info"><b data-i18n="home.telegramTitle">تلگرام IRMC</b>' +
+        '<span class="note-mini" data-i18n="home.telegramSub">عضویت در گروه تلگرام</span></div>' +
+        '<span class="connect-go" aria-hidden="true">←</span></a>' +
+        '<div class="glass connect-card">' +
+        '<a class="connect-link" href="https://iranminecraft.com/" target="_blank" rel="noopener" data-i18n-aria="home.siteTitle">' +
+        '<img class="connect-img" src="iran-minecraft.png" alt="IRMC" width="56" height="56" loading="lazy"></a>' +
+        '<div class="connect-info"><b data-i18n="home.siteTitle">سایت ایران ماینکرفت</b>' +
+        '<span class="ip-row"><code class="ip-chip" dir="ltr">https://iranminecraft.com/</code>' +
+        '<button id="copy-site-url" class="mini ok" type="button" data-i18n="home.copyUrl">کپی لینک</button></span></div>' +
+        '<span class="connect-go" aria-hidden="true">←</span></div>' +
+        '</div>';
+      var urlBtn = $('#copy-site-url');
+      if (urlBtn) urlBtn.addEventListener('click', function () { copyText('https://iranminecraft.com/', t('toast.copied')); });
     }
 
     /* ---- IRMC Staff's: auto-sliding team carousel (one card every 3s) ---- */
@@ -1072,6 +1136,7 @@
     /* ---- init ---- */
     function init() {
       document.documentElement.setAttribute('data-theme', theme);
+      initFooter();
       applyI18n();
       refreshThemeBtn();
       initNav();

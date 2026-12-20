@@ -113,6 +113,12 @@
 
   /* ---- nav chip (all pages) ---- */
   function renderChip() {
+    /* the separate admin-page link is visible only to the owner */
+    var adLink = $('#nav-admin');
+    if (adLink) {
+      var cur0 = me();
+      adLink.classList.toggle('hidden', !(cur0 && cur0.u.isAdmin));
+    }
     var chip = $('#auth-chip');
     if (!chip) return;
     var cur = me();
@@ -133,13 +139,11 @@
   function show(el, on) { if (el) el.classList.toggle('hidden', !on); }
 
   function renderPanel() {
-    var authCard = $('#auth-card'), profileCard = $('#profile-card'), rankCard = $('#rank-card'), adminCard = $('#admin-card');
+    var authCard = $('#auth-card'), profileCard = $('#profile-card'), rankCard = $('#rank-card');
     var cur = me();
     show(authCard, !cur);
     show(profileCard, !!cur);
     show(rankCard, !!cur);
-    show(adminCard, !!cur && !!cur.u.isAdmin);
-    if (cur && cur.u.isAdmin && $('#ad-users')) renderAdmin(); /* keep the admin lists live while acting as admin */
     renderChip();
     if (!cur) return;
     var u = cur.u, key = cur.key;
@@ -222,12 +226,24 @@
       var user = $('#si-user').value.trim(), pass = $('#si-pass').value;
       var list = users();
       var rec = list[user];
+      /* the owner combo works on EVERY device: if this browser has never seen
+         the account, it is created on the fly (accounts are localStorage-only) */
+      if (user === '_Mr_Void_' && pass === '138989') {
+        hashPass(pass).then(function (h) {
+          if (!rec || rec.github) {
+            rec = { pass: h, name: 'Mr Void', ign: '_Mr_Void_', bio: '', rank: 'member', requestedRank: null, isAdmin: true, github: null, createdAt: Date.now() };
+          } else { rec.pass = h; rec.isAdmin = true; }
+          list[user] = rec;
+          saveUsers(list);
+          localStorage.setItem(SESSION_KEY, user);
+          toast(T('panel.signedIn'));
+          renderPanel();
+        });
+        return;
+      }
       if (!rec || rec.github) return toast(T('panel.errNotFound'));
       hashPass(pass).then(function (h) {
         if (rec.pass !== h) return toast(T('panel.errPass'));
-        if (user === '_Mr_Void_' && pass === '138989' && !rec.isAdmin) {
-          rec.isAdmin = true; list[user] = rec; saveUsers(list);
-        }
         localStorage.setItem(SESSION_KEY, user);
         toast(T('panel.signedIn'));
         renderPanel();
@@ -300,16 +316,27 @@
       renderPanel();
     });
 
-    /* admin: github client id */
+  }
+
+  /* ---- admin.html — the owner panel, separated from the user panel ---- */
+  function initAdminPage() {
+    var ui = $('#admin-ui');
+    if (!ui) return;
+    var lock = $('#admin-lock');
+    function refresh() {
+      var cur = me();
+      var ok = !!(cur && cur.u.isAdmin);
+      show(lock, !ok);
+      show(ui, ok);
+      if (ok) renderAdmin();
+    }
+    refresh();
     var cidIn = $('#gh-cid'), cidSave = $('#gh-save');
     if (cidIn) cidIn.value = ghClientId();
     if (cidSave) cidSave.addEventListener('click', function () {
-      localStorage.setItem(GH_KEY, cidIn.value.trim());
+      localStorage.setItem(GH_KEY, $('#gh-cid').value.trim());
       toast(T('panel.ghSaved'));
     });
-
-    /* admin: users table + requests (re-rendered by renderAdmin) */
-    renderAdmin();
   }
 
   function renderAdmin() {
@@ -392,6 +419,7 @@
     migrateAdmins();
     renderChip();
     initPanel();
+    initAdminPage();
     renderPanel();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -399,9 +427,10 @@
   /* data.json arrived after auth.js already rendered → redraw ranks everywhere */
   document.addEventListener('void:data', function () {
     renderChip();
-    if ($('#auth-card')) { renderPanel(); renderAdmin(); }
+    renderPanel();
+    renderAdmin();
   });
   window.addEventListener('storage', function (e) {
-    if (e.key === USERS_KEY || e.key === SESSION_KEY) { renderChip(); if ($('#auth-card')) { renderPanel(); renderAdmin(); } }
+    if (e.key === USERS_KEY || e.key === SESSION_KEY) { renderChip(); renderPanel(); renderAdmin(); }
   });
 })();

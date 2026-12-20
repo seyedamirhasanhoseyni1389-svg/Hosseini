@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07050d">
@@ -39,6 +39,7 @@
       <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
       <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
       <a href="ranks.html" data-i18n="nav.ranks">رنک‌ها</a>
+      <a href="admin.html" id="nav-admin" class="auth-chip hidden" data-i18n="nav.admin">مدیریت</a>
       <a href="panel.html" id="auth-chip" class="auth-chip" data-i18n="nav.panel">پنل</a>
     </div>
     <div class="header-actions">
@@ -114,36 +115,6 @@
     <p class="staff-sub" data-i18n="home.staffSub">از اولین قدم تا سخت‌ترین چالش‌ها، با تیمی بزرگ و همراه تنها نمی‌مانی؛ ۲۴ ساعته و هفت روز هفته کنار توایم تا با خیال راحت به بازی برگردی.</p>
     <div class="staff-carousel" id="staff-carousel" aria-hidden="true"><div class="staff-track" id="staff-track"></div></div>
   </section>
-
-  <section class="section container" id="connect" style="padding-bottom: 56px;">
-    <span class="kicker" data-i18n="home.connectKicker">جامعه</span>
-    <h2 class="section-title" data-i18n="home.connectTitle">سرور و شبکه‌های IRMC</h2>
-    <p class="staff-sub" data-i18n="home.connectSub">برای اطلاع‌رسانی، پشتیبانی و بازی کنار هم — تلگرام و تیم اسپیک IRMC همیشه باز است.</p>
-    <div class="connect-grid">
-      <a class="glass connect-card" href="https://t.me/+ofdb_pUc-VFjMDA0" target="_blank" rel="noopener">
-        <svg class="connect-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91 1.177-1.227 5.204-4.982 5.204-4.982.147-.139.33-.299.242-.475-.095-.18-.338-.155-.543-.096-.26.075-3.72 2.365-5.26 3.378-.384.253-.734.39-1.03.38-.417-.012-1.204-.232-1.793-.424-.72-.235-1.293-.36-1.245-.76.025-.208.312-.422.869-.64 3.404-1.484 5.674-2.464 6.808-2.94 3.252-1.352 3.926-1.587 4.36-1.594z"/></svg>
-        <div class="connect-info">
-          <b data-i18n="home.telegramTitle">تلگرام IRMC</b>
-          <span class="note-mini" data-i18n="home.telegramSub">عضویت در گروه تلگرام</span>
-        </div>
-        <span class="connect-go" aria-hidden="true">←</span>
-      </a>
-      <div class="glass connect-card">
-        <a class="connect-link" href="https://iranminecraft.com/" target="_blank" rel="noopener" data-i18n-aria="home.tsSite">
-          <img class="connect-img" src="iran-minecraft.png" alt="IRMC" width="56" height="56" loading="lazy">
-        </a>
-        <div class="connect-info">
-          <b data-i18n="home.tsTitle">تیم اسپیک IRMC</b>
-          <span class="note-mini" data-i18n="home.tsSub">آی‌پی تیم اسپیک:</span>
-          <span class="ip-row">
-            <code class="ip-chip" dir="ltr">IRMCTS.IR</code>
-            <button id="copy-ts-ip" class="mini ok" type="button" data-i18n="home.copyIp">کپی آی‌پی</button>
-          </span>
-        </div>
-        <span class="connect-go" aria-hidden="true">←</span>
-      </div>
-    </div>
-  </section>
 </main>
 
 <script>
@@ -170,6 +141,7 @@
 </script>
 
 <footer class="site-footer">
+  <div class="footer-connect" id="footer-connect"></div>
   <div class="container footer-inner">
     <span class="footer-logo">VOID</span>
     <p data-i18n="footer.copyright">© VOID</p>
@@ -177,7 +149,7 @@
 </footer>
 
 <div id="toast-root" aria-live="polite"></div>
-<script src="script.js?v=9"></script>
-<script src="auth.js?v=9"></script>
+<script src="script.js?v=10"></script>
+<script src="auth.js?v=10"></script>
 </body>
 </html>

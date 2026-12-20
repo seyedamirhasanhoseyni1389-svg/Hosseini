@@ -442,6 +442,7 @@ body::before {
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .footer-inner p { color: var(--muted); font-size: 0.9rem; }
 .footer-logo { font-weight: 800; letter-spacing: 0.1em; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.footer-connect .connect-grid { max-width: 780px; margin: 6px auto 22px; }
 
 /* fatal overlay (data.json missing) */
 .fatal { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 200; padding: 24px; text-align: center; }
@@ -505,6 +506,7 @@ body::before {
 .marquee-track { display: flex; align-items: center; flex-wrap: nowrap; width: max-content; direction: ltr; animation: void-marquee 80s linear infinite; }
 .marquee-group { display: flex; align-items: center; flex: 0 0 auto; white-space: nowrap; }
 .rank-marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track.mq-js { animation: none; } /* rAF engine drives the transform (old-device friendly) */
 .marquee-item { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; font-size: 1.02rem; white-space: nowrap; margin-inline-end: 38px; }
 @keyframes void-marquee { to { transform: translateX(var(--marquee-half, -50%)); } }
 @media (prefers-reduced-motion: reduce) {
@@ -538,7 +540,7 @@ body::before {
 .auth-chip:hover { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 0 14px rgba(168, 85, 247, 0.25); }
 .auth-chip .ac-av { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 .auth-chip .ac-dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #a855f7, #22d3ee); }
-.panel-grid { display: grid; gap: 18px; max-width: 920px; margin-inline: auto; }
+.panel-grid { display: grid; gap: 18px; max-width: 920px; margin-inline: 0 auto; } /* پنل سمت راست (RTL start) */
 .auth-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
 .auth-tab { flex: 1; padding: 10px 12px; border-radius: 12px; background: transparent; border: 1px solid var(--card-border); color: var(--muted); cursor: pointer; font: inherit; font-weight: 800; transition: all var(--transition); }
 .auth-tab.active { background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.15)); color: var(--text); border-color: transparent; }
@@ -574,6 +576,10 @@ a.connect-card:hover { transform: translateY(-3px); border-color: rgba(34, 165, 
 .ip-chip { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; direction: ltr; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--card-border); padding: 4px 12px; border-radius: 9px; user-select: all; }
 .connect-go { color: var(--muted); font-size: 1.2rem; flex: none; }
 @media (max-width: 720px) { .connect-grid { grid-template-columns: 1fr; } }
+
+/* ---------- weak devices (old laptops / low-end phones): strip heavy GPU effects ---------- */
+html.perf-low * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.perf-low .glass { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 920px) {

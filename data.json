@@ -8,7 +8,8 @@
       "fonts": "فونت‌ساز",
       "minecraft": "نام ماینکرفت",
       "ranks": "رنک‌ها",
-      "panel": "پنل"
+      "panel": "پنل",
+      "admin": "مدیریت"
     },
     "a11y": {
       "langToggle": "تغییر زبان",
@@ -58,15 +59,10 @@
       "staffKicker": "تیم ما",
       "staffTitle": "IRMC Staff's",
       "staffSub": "از اولین قدم تا سخت‌ترین چالش‌ها، با تیمی بزرگ و همراه تنها نمی‌مانی؛ ۲۴ ساعته و هفت روز هفته کنار توایم تا با خیال راحت به بازی برگردی.",
-      "connectKicker": "جامعه",
-      "connectTitle": "سرور و شبکه‌های IRMC",
-      "connectSub": "برای اطلاع‌رسانی، پشتیبانی و بازی کنار هم — تلگرام و تیم اسپیک IRMC همیشه باز است.",
       "telegramTitle": "تلگرام IRMC",
       "telegramSub": "عضویت در گروه تلگرام",
-      "tsTitle": "تیم اسپیک IRMC",
-      "tsSub": "آی‌پی تیم اسپیک:",
-      "tsSite": "رفتن به سایت ایران ماینکرفت",
-      "copyIp": "کپی آی‌پی"
+      "siteTitle": "سایت ایران ماینکرفت",
+      "copyUrl": "کپی لینک"
     },
     "fonts": {
       "title": "فونت‌ساز یونیکد",
@@ -279,6 +275,13 @@
       "phIgn": "مثلاً Steve_IRMC",
       "phBio": "درباره‌ی خودت بنویس…",
       "adminReady": "حساب مدیر ساخته شد. خوش آمدی!"
+    },
+    "admin": {
+      "title": "پنل مدیریت IRMC",
+      "subtitle": "مدیریت کاربران، رنک‌ها و درخواست‌ها — فقط برای مدیر سرور.",
+      "lockTitle": "دسترسی محدود",
+      "onlyAdmin": "این بخش فقط برای مدیر سرور است. با حساب مدیر وارد شو.",
+      "gotoPanel": "رفتن به پنل کاربری"
     }
   },
   "en": {
@@ -289,7 +292,8 @@
       "fonts": "Fonts",
       "minecraft": "Minecraft",
       "ranks": "Ranks",
-      "panel": "Panel"
+      "panel": "Panel",
+      "admin": "Admin"
     },
     "a11y": {
       "langToggle": "Switch language",
@@ -339,15 +343,10 @@
       "staffKicker": "OUR TEAM",
       "staffTitle": "IRMC Staff's",
       "staffSub": "From your first step to the toughest challenges, you're never alone — the IRMC team stands by you 24/7 until you get back in the game.",
-      "connectKicker": "Community",
-      "connectTitle": "IRMC Server & Networks",
-      "connectSub": "For announcements, support and playing together — the IRMC Telegram and TeamSpeak are always open.",
       "telegramTitle": "IRMC Telegram",
       "telegramSub": "Join the Telegram group",
-      "tsTitle": "IRMC TeamSpeak",
-      "tsSub": "TeamSpeak IP:",
-      "tsSite": "Open the IranMinecraft website",
-      "copyIp": "Copy IP"
+      "siteTitle": "IranMinecraft Website",
+      "copyUrl": "Copy link"
     },
     "fonts": {
       "title": "Unicode Font Generator",
@@ -560,6 +559,13 @@
       "phIgn": "e.g. Steve_IRMC",
       "phBio": "Write about yourself…",
       "adminReady": "Admin account created. Welcome!"
+    },
+    "admin": {
+      "title": "IRMC Admin Panel",
+      "subtitle": "Manage users, ranks and requests — for the server owner only.",
+      "lockTitle": "Restricted access",
+      "onlyAdmin": "This area is for the server owner only. Sign in with the owner account.",
+      "gotoPanel": "Go to the user panel"
     }
   },
   "styleOrder": [

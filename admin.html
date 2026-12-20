@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل مدیریت — VOID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07050d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VOID">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('void-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script>window.VOID_VERSION = '10';</script>
+</head>
+<body data-page="admin">
+<header class="site-header">
+  <nav class="container">
+    <a class="logo" href="index.html">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <polygon points="6,8 16,8 24,26 32,8 42,8 28,40 20,40" fill="url(#lg)"/>
+      </svg>
+      <span class="logo-text">VOID</span>
+    </a>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" data-i18n-aria="a11y.menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="nav-menu">
+      <a href="index.html" data-i18n="nav.home">خانه</a>
+      <a href="fonts.html" data-i18n="nav.fonts">فونت‌ساز</a>
+      <a href="minecraft.html" data-i18n="nav.minecraft">نام ماینکرفت</a>
+      <a href="ranks.html" data-i18n="nav.ranks">رنک‌ها</a>
+      <a href="admin.html" id="nav-admin" class="auth-chip active hidden" data-i18n="nav.admin">مدیریت</a>
+      <a href="panel.html" id="auth-chip" class="auth-chip" data-i18n="nav.panel">پنل</a>
+    </div>
+    <div class="header-actions">
+      <button id="lang-toggle" class="pill" aria-label="تغییر زبان">EN</button>
+      <button id="theme-toggle" class="icon-btn" aria-label="تغییر به حالت روشن"></button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero container">
+    <span class="kicker">ADMIN</span>
+    <h1 data-i18n="admin.title">پنل مدیریت IRMC</h1>
+    <p data-i18n="admin.subtitle">مدیریت کاربران، رنک‌ها و درخواست‌ها — فقط برای مدیر سرور.</p>
+  </section>
+
+  <section class="container" style="padding-bottom: 64px;">
+    <div class="panel-grid">
+
+      <!-- lock: everyone except the owner sees only this -->
+      <div class="glass panel" id="admin-lock">
+        <span class="kicker">LOCKED</span>
+        <h2 class="section-title" data-i18n="admin.lockTitle">دسترسی محدود</h2>
+        <p class="note-mini" data-i18n="admin.onlyAdmin">این بخش فقط برای مدیر سرور است. با حساب مدیر وارد شو.</p>
+        <a class="btn btn-primary" href="panel.html" data-i18n="admin.gotoPanel" style="margin-top: 14px;">رفتن به پنل کاربری</a>
+      </div>
+
+      <!-- owner UI -->
+      <div id="admin-ui" class="hidden">
+        <div class="glass panel">
+          <span class="kicker">SETTINGS</span>
+          <h2 class="section-title" data-i18n="panel.adminSettings">تنظیمات گیت‌هاب</h2>
+          <div class="panel-form">
+            <div class="field">
+              <label for="gh-cid" data-i18n="panel.ghClientId">GitHub OAuth App Client ID</label>
+              <input id="gh-cid" class="input" type="text" dir="ltr" placeholder="Iv1.xxxxxxxxxxxxxxxx">
+            </div>
+            <p class="note-mini" data-i18n="panel.ghHint">github.com/settings/developers → New OAuth App → فقط Client ID را کپی کن. Device Flow به Secret نیاز ندارد.</p>
+            <button id="gh-save" type="button" class="mini ok" data-i18n="panel.btnSave">ذخیره</button>
+          </div>
+        </div>
+
+        <div class="glass panel" style="margin-top: 18px;">
+          <span class="kicker">REQUESTS</span>
+          <h2 class="section-title" data-i18n="panel.adminRequests">درخواست‌های رنک (0)</h2>
+          <p class="note-mini" id="ad-req-count"></p>
+          <div id="ad-reqs"></div>
+        </div>
+
+        <div class="glass panel" style="margin-top: 18px;">
+          <span class="kicker">USERS</span>
+          <h2 class="section-title" data-i18n="panel.adminUsers">کاربران (0)</h2>
+          <p class="note-mini" id="ad-count"></p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th data-i18n="panel.thUser">کاربر</th>
+                  <th data-i18n="panel.thRank">رنک</th>
+                  <th data-i18n="panel.thActions">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="ad-users"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-connect" id="footer-connect"></div>
+  <div class="container footer-inner">
+    <span class="footer-logo">VOID</span>
+    <p data-i18n="footer.copyright">© VOID</p>
+  </div>
+</footer>
+
+<div id="toast-root" aria-live="polite"></div>
+<script src="script.js?v=10"></script>
+<script src="auth.js?v=10"></script>
+</body>
+</html>
