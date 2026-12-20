@@ -3,8 +3,19 @@
   "fa": {
     "dir": "rtl",
     "docTitle": "VOID — ابزارهای گیمینگ",
-    "nav": { "home": "خانه", "fonts": "فونت‌ساز", "minecraft": "نام ماینکرفت", "ranks": "رنک‌ها" },
-    "a11y": { "langToggle": "تغییر زبان", "themeToLight": "تغییر به حالت روشن", "themeToDark": "تغییر به حالت تاریک", "copy": "کپی", "menu": "باز و بسته کردن منو" },
+    "nav": {
+      "home": "خانه",
+      "fonts": "فونت‌ساز",
+      "minecraft": "نام ماینکرفت",
+      "ranks": "رنک‌ها"
+    },
+    "a11y": {
+      "langToggle": "تغییر زبان",
+      "themeToLight": "تغییر به حالت روشن",
+      "themeToDark": "تغییر به حالت تاریک",
+      "copy": "کپی",
+      "menu": "باز و بسته کردن منو"
+    },
     "home": {
       "heroBadge": "مجموعه ابزارهای گیمینگ — ۱۰۰٪ رایگان و سمت کلاینت",
       "heroTitle": "VOID",
@@ -14,10 +25,22 @@
       "ctaRanks": "رنک‌های IRMC",
       "ctaHint": "همه‌چیز در مرورگر خود شما اجرا می‌شود",
       "stats": [
-        { "v": "52", "label": "استایل یونیکد" },
-        { "v": "8", "label": "پریست گرادیان" },
-        { "v": "26", "label": "رنک IRMC" },
-        { "v": "0", "label": "ردیاب و تبلیغ" }
+        {
+          "v": "52",
+          "label": "استایل یونیکد"
+        },
+        {
+          "v": "8",
+          "label": "پریست گرادیان"
+        },
+        {
+          "v": "26",
+          "label": "رنک IRMC"
+        },
+        {
+          "v": "0",
+          "label": "ردیاب و تبلیغ"
+        }
       ],
       "toolsKicker": "ابزارها",
       "toolsTitle": "سه ابزار، یک هدف: استایل",
@@ -30,7 +53,10 @@
       "cardRanksDesc": "فرمت آماده‌ی ۲۶ رنک سرور IRMC — از Owner تا Surena — با پیش‌نمایش زنده؛ نام کاربر را بنویسید تا جایگزین Name شود و کد RGB/HEX هر رنک را کپی کنید.",
       "cardOpen": "باز کردن ابزار",
       "stripKicker": "نمایش زنده",
-      "stripTitle": "رنک‌های سرور IRMC"
+      "stripTitle": "رنک‌های سرور IRMC",
+      "staffKicker": "تیم ما",
+      "staffTitle": "IRMC Staff's",
+      "staffSub": "از اولین قدم تا سخت‌ترین چالش‌ها، با تیمی بزرگ و همراه تنها نمی‌مانی؛ ۲۴ ساعته و هفت روز هفته کنار توایم تا با خیال راحت به بازی برگردی."
     },
     "fonts": {
       "title": "فونت‌ساز یونیکد",
@@ -121,31 +147,80 @@
       "badHex": "کد رنگ نامعتبر بود و اصلاح شد.",
       "presetApplied": "پریست اعمال شد."
     },
-    "footer": { "copyright": "© VOID" },
+    "footer": {
+      "copyright": "© VOID"
+    },
     "styles": {
-      "bold": "بولد", "italic": "ایتالیک", "boldItalic": "بولد ایتالیک",
-      "sans": "سانس", "sansBold": "سانس بولد", "sansItalic": "سانس ایتالیک", "sansBoldItalic": "سانس بولد ایتالیک",
-      "script": "اسکریپت", "cursive": "کرسیو", "gothic": "گوتیک", "medieval": "مدیوال",
-      "doubleStruck": "دول‌استراک", "monospace": "مونواسپیس", "smallCaps": "کپیتال کوچک",
-      "fullwidth": "تمام‌عرض", "circled": "دایره‌ای", "bubble": "حبابی", "squared": "مربعی",
-      "negSquared": "مربعی تیره", "parenthesized": "داخل پرانتز", "regional": "پرچمی",
-      "superscript": "بالانویس", "subscript": "زیرنویس", "flip": "واژگون",
-      "cyrillic": "روسی", "greek": "یونانی",
-      "strike": "خط‌خورده", "slash": "اسلش‌دار", "underline": "زیرخط‌دار", "doubleUnderline": "زیرخط دوبل",
-      "overline": "بالاخط", "outline": "دورخط", "boxed": "جعبه‌ای",
-      "dotted": "نقطه‌دار بالا", "dotsBelow": "نقطه‌دار پایین", "tilded": "مدار روی حروف",
-      "tildeBelow": "مدار زیر حروف", "umlauts": "اوملوت", "accents": "اکسان‌دار",
-      "rings": "حلقه‌دار", "ringBelow": "حلقه زیر حروف", "circumflex": "کلاهک",
-      "caron": "کارون", "breve": "برِوه", "macron": "ماکرون", "cedilla": "سدیل",
-      "spaced": "فاصله‌دار", "vaporwave": "ویپورویو", "reversed": "آینه‌ای",
-      "sandwiched": "خط بالا و پایین", "doubleTilde": "مدار دوبل", "dottedBoth": "نقطه بالا و پایین"
+      "bold": "بولد",
+      "italic": "ایتالیک",
+      "boldItalic": "بولد ایتالیک",
+      "sans": "سانس",
+      "sansBold": "سانس بولد",
+      "sansItalic": "سانس ایتالیک",
+      "sansBoldItalic": "سانس بولد ایتالیک",
+      "script": "اسکریپت",
+      "cursive": "کرسیو",
+      "gothic": "گوتیک",
+      "medieval": "مدیوال",
+      "doubleStruck": "دول‌استراک",
+      "monospace": "مونواسپیس",
+      "smallCaps": "کپیتال کوچک",
+      "fullwidth": "تمام‌عرض",
+      "circled": "دایره‌ای",
+      "bubble": "حبابی",
+      "squared": "مربعی",
+      "negSquared": "مربعی تیره",
+      "parenthesized": "داخل پرانتز",
+      "regional": "پرچمی",
+      "superscript": "بالانویس",
+      "subscript": "زیرنویس",
+      "flip": "واژگون",
+      "cyrillic": "روسی",
+      "greek": "یونانی",
+      "strike": "خط‌خورده",
+      "slash": "اسلش‌دار",
+      "underline": "زیرخط‌دار",
+      "doubleUnderline": "زیرخط دوبل",
+      "overline": "بالاخط",
+      "outline": "دورخط",
+      "boxed": "جعبه‌ای",
+      "dotted": "نقطه‌دار بالا",
+      "dotsBelow": "نقطه‌دار پایین",
+      "tilded": "مدار روی حروف",
+      "tildeBelow": "مدار زیر حروف",
+      "umlauts": "اوملوت",
+      "accents": "اکسان‌دار",
+      "rings": "حلقه‌دار",
+      "ringBelow": "حلقه زیر حروف",
+      "circumflex": "کلاهک",
+      "caron": "کارون",
+      "breve": "برِوه",
+      "macron": "ماکرون",
+      "cedilla": "سدیل",
+      "spaced": "فاصله‌دار",
+      "vaporwave": "ویپورویو",
+      "reversed": "آینه‌ای",
+      "sandwiched": "خط بالا و پایین",
+      "doubleTilde": "مدار دوبل",
+      "dottedBoth": "نقطه بالا و پایین"
     }
   },
   "en": {
     "dir": "ltr",
     "docTitle": "VOID — Gaming Tools",
-    "nav": { "home": "Home", "fonts": "Fonts", "minecraft": "Minecraft", "ranks": "Ranks" },
-    "a11y": { "langToggle": "Switch language", "themeToLight": "Switch to light mode", "themeToDark": "Switch to dark mode", "copy": "Copy", "menu": "Toggle menu" },
+    "nav": {
+      "home": "Home",
+      "fonts": "Fonts",
+      "minecraft": "Minecraft",
+      "ranks": "Ranks"
+    },
+    "a11y": {
+      "langToggle": "Switch language",
+      "themeToLight": "Switch to light mode",
+      "themeToDark": "Switch to dark mode",
+      "copy": "Copy",
+      "menu": "Toggle menu"
+    },
     "home": {
       "heroBadge": "Gaming tools collection — 100% free & client-side",
       "heroTitle": "VOID",
@@ -155,10 +230,22 @@
       "ctaRanks": "IRMC Ranks",
       "ctaHint": "Everything runs right in your browser",
       "stats": [
-        { "v": "52", "label": "Unicode styles" },
-        { "v": "8", "label": "Gradient presets" },
-        { "v": "24", "label": "IRMC ranks" },
-        { "v": "0", "label": "Trackers or ads" }
+        {
+          "v": "52",
+          "label": "Unicode styles"
+        },
+        {
+          "v": "8",
+          "label": "Gradient presets"
+        },
+        {
+          "v": "24",
+          "label": "IRMC ranks"
+        },
+        {
+          "v": "0",
+          "label": "Trackers or ads"
+        }
       ],
       "toolsKicker": "Tools",
       "toolsTitle": "Three tools, one goal: style",
@@ -171,7 +258,10 @@
       "cardRanksDesc": "Ready-made formats for all 26 IRMC server ranks — from Owner to Surena — with live preview; type a username to replace Name and copy each rank's RGB/HEX code.",
       "cardOpen": "Open tool",
       "stripKicker": "Live preview",
-      "stripTitle": "IRMC server ranks"
+      "stripTitle": "IRMC server ranks",
+      "staffKicker": "OUR TEAM",
+      "staffTitle": "IRMC Staff's",
+      "staffSub": "From your first step to the toughest challenges, you're never alone — the IRMC team stands by you 24/7 until you get back in the game."
     },
     "fonts": {
       "title": "Unicode Font Generator",
@@ -262,72 +352,343 @@
       "badHex": "Invalid hex was corrected.",
       "presetApplied": "Preset applied."
     },
-    "footer": { "copyright": "© VOID" },
+    "footer": {
+      "copyright": "© VOID"
+    },
     "styles": {
-      "bold": "Bold", "italic": "Italic", "boldItalic": "Bold Italic",
-      "sans": "Sans", "sansBold": "Sans Bold", "sansItalic": "Sans Italic", "sansBoldItalic": "Sans Bold Italic",
-      "script": "Script", "cursive": "Cursive", "gothic": "Gothic", "medieval": "Medieval",
-      "doubleStruck": "Double-Struck", "monospace": "Monospace", "smallCaps": "Small Caps",
-      "fullwidth": "Fullwidth", "circled": "Circled", "bubble": "Bubble", "squared": "Squared",
-      "negSquared": "Negative Squared", "parenthesized": "Parenthesized", "regional": "Regional Indicator",
-      "superscript": "Superscript", "subscript": "Subscript", "flip": "Upside Down",
-      "cyrillic": "Cyrillic", "greek": "Greek",
-      "strike": "Strikethrough", "slash": "Slashed", "underline": "Underline", "doubleUnderline": "Double Underline",
-      "overline": "Overline", "outline": "Outline", "boxed": "Boxed",
-      "dotted": "Dotted Above", "dotsBelow": "Dots Below", "tilded": "Tilde Overlay",
-      "tildeBelow": "Tilde Below", "umlauts": "Umlaut", "accents": "Accents",
-      "rings": "Ring Above", "ringBelow": "Ring Below", "circumflex": "Circumflex",
-      "caron": "Caron", "breve": "Breve", "macron": "Macron", "cedilla": "Cedilla",
-      "spaced": "Spaced", "vaporwave": "Vaporwave", "reversed": "Reversed",
-      "sandwiched": "Lines Above & Below", "doubleTilde": "Double Tilde", "dottedBoth": "Dots Above & Below"
+      "bold": "Bold",
+      "italic": "Italic",
+      "boldItalic": "Bold Italic",
+      "sans": "Sans",
+      "sansBold": "Sans Bold",
+      "sansItalic": "Sans Italic",
+      "sansBoldItalic": "Sans Bold Italic",
+      "script": "Script",
+      "cursive": "Cursive",
+      "gothic": "Gothic",
+      "medieval": "Medieval",
+      "doubleStruck": "Double-Struck",
+      "monospace": "Monospace",
+      "smallCaps": "Small Caps",
+      "fullwidth": "Fullwidth",
+      "circled": "Circled",
+      "bubble": "Bubble",
+      "squared": "Squared",
+      "negSquared": "Negative Squared",
+      "parenthesized": "Parenthesized",
+      "regional": "Regional Indicator",
+      "superscript": "Superscript",
+      "subscript": "Subscript",
+      "flip": "Upside Down",
+      "cyrillic": "Cyrillic",
+      "greek": "Greek",
+      "strike": "Strikethrough",
+      "slash": "Slashed",
+      "underline": "Underline",
+      "doubleUnderline": "Double Underline",
+      "overline": "Overline",
+      "outline": "Outline",
+      "boxed": "Boxed",
+      "dotted": "Dotted Above",
+      "dotsBelow": "Dots Below",
+      "tilded": "Tilde Overlay",
+      "tildeBelow": "Tilde Below",
+      "umlauts": "Umlaut",
+      "accents": "Accents",
+      "rings": "Ring Above",
+      "ringBelow": "Ring Below",
+      "circumflex": "Circumflex",
+      "caron": "Caron",
+      "breve": "Breve",
+      "macron": "Macron",
+      "cedilla": "Cedilla",
+      "spaced": "Spaced",
+      "vaporwave": "Vaporwave",
+      "reversed": "Reversed",
+      "sandwiched": "Lines Above & Below",
+      "doubleTilde": "Double Tilde",
+      "dottedBoth": "Dots Above & Below"
     }
   },
   "styleOrder": [
-    "bold", "italic", "boldItalic", "sans", "sansBold", "sansItalic", "sansBoldItalic",
-    "script", "cursive", "gothic", "medieval", "doubleStruck", "monospace", "smallCaps",
-    "fullwidth", "circled", "bubble", "squared", "negSquared", "parenthesized", "regional",
-    "superscript", "subscript", "flip", "cyrillic", "greek",
-    "strike", "slash", "underline", "doubleUnderline", "overline", "outline", "boxed",
-    "dotted", "dotsBelow", "tilded", "tildeBelow", "umlauts", "accents", "rings",
-    "ringBelow", "circumflex", "caron", "breve", "macron", "cedilla",
-    "spaced", "vaporwave", "reversed", "sandwiched", "doubleTilde", "dottedBoth"
+    "bold",
+    "italic",
+    "boldItalic",
+    "sans",
+    "sansBold",
+    "sansItalic",
+    "sansBoldItalic",
+    "script",
+    "cursive",
+    "gothic",
+    "medieval",
+    "doubleStruck",
+    "monospace",
+    "smallCaps",
+    "fullwidth",
+    "circled",
+    "bubble",
+    "squared",
+    "negSquared",
+    "parenthesized",
+    "regional",
+    "superscript",
+    "subscript",
+    "flip",
+    "cyrillic",
+    "greek",
+    "strike",
+    "slash",
+    "underline",
+    "doubleUnderline",
+    "overline",
+    "outline",
+    "boxed",
+    "dotted",
+    "dotsBelow",
+    "tilded",
+    "tildeBelow",
+    "umlauts",
+    "accents",
+    "rings",
+    "ringBelow",
+    "circumflex",
+    "caron",
+    "breve",
+    "macron",
+    "cedilla",
+    "spaced",
+    "vaporwave",
+    "reversed",
+    "sandwiched",
+    "doubleTilde",
+    "dottedBoth"
   ],
   "presets": [
-    { "id": "voidPurple", "colors": ["#5B0EBF", "#8B2FFF", "#C77DFF"] },
-    { "id": "rainbow", "colors": ["#FF004C", "#FF9E00", "#EEFF00", "#00FF66", "#00CFFF", "#8A2BE2"] },
-    { "id": "fire", "colors": ["#FF3D00", "#FF9100", "#FFD600"] },
-    { "id": "ice", "colors": ["#E0F7FF", "#7FDBFF", "#2979FF"] },
-    { "id": "ocean", "colors": ["#00E5FF", "#0077FF", "#004E92"] },
-    { "id": "sunset", "colors": ["#FF9A00", "#FF4E50", "#B3005B"] },
-    { "id": "matrix", "colors": ["#B4FF39", "#00C853", "#00562B"] },
-    { "id": "gold", "colors": ["#FFF3B0", "#FFC400", "#996F00"] }
+    {
+      "id": "voidPurple",
+      "colors": [
+        "#5B0EBF",
+        "#8B2FFF",
+        "#C77DFF"
+      ]
+    },
+    {
+      "id": "rainbow",
+      "colors": [
+        "#FF004C",
+        "#FF9E00",
+        "#EEFF00",
+        "#00FF66",
+        "#00CFFF",
+        "#8A2BE2"
+      ]
+    },
+    {
+      "id": "fire",
+      "colors": [
+        "#FF3D00",
+        "#FF9100",
+        "#FFD600"
+      ]
+    },
+    {
+      "id": "ice",
+      "colors": [
+        "#E0F7FF",
+        "#7FDBFF",
+        "#2979FF"
+      ]
+    },
+    {
+      "id": "ocean",
+      "colors": [
+        "#00E5FF",
+        "#0077FF",
+        "#004E92"
+      ]
+    },
+    {
+      "id": "sunset",
+      "colors": [
+        "#FF9A00",
+        "#FF4E50",
+        "#B3005B"
+      ]
+    },
+    {
+      "id": "matrix",
+      "colors": [
+        "#B4FF39",
+        "#00C853",
+        "#00562B"
+      ]
+    },
+    {
+      "id": "gold",
+      "colors": [
+        "#FFF3B0",
+        "#FFC400",
+        "#996F00"
+      ]
+    }
   ],
   "rankList": [
-    { "id": "owner", "group": "highranks", "label": "Owner", "code": "&#5A009B&lO&#6800B3&lW&#7600CB&lN&#8300E2&lE&#9100FA&lR &#9100FAName" },
-    { "id": "techleader", "group": "highranks", "label": "TechLeader", "code": "&#2B4AFF&lT&#2759FF&lE&#2268FF&lC&#1E77FF&lH&7-&#1695FF&lL&#11A4FF&lE&#0DB3FF&lA&#09C2FF&lD&#04D1FF&lE&#00E0FF&lR &#00E0FFName" },
-    { "id": "director", "group": "highranks", "label": "Director", "code": "&#000977&lD&#000c8a&lI&#000f9d&lR&#0012b1&lE&#0016c4&lC&#0019d8&lT&#001ceb&lO&#0020ff&lR &#0020ffName" },
-    { "id": "cheif", "group": "highranks", "label": "CHEIF", "code": "&#797000&lC&#8c7f00&lH&#9f8e00&lI&#b29d00&lE&#c6ad00&lF &#c6ad00Name" },
-    { "id": "overseer", "group": "highranks", "label": "OVERSEER", "code": "&#FF3400&lO&#FF4000&lV&#FF4B00&lE&#FF5700&lR&#FF6300&lS&#FF6F00&lE&#FF7A00&lE&#FF8600&lR &#FF8600Name" },
-    { "id": "manager", "group": "highranks", "label": "MANAGER", "code": "&#A141D0&lM&#A44AD8&lA&#A652E0&lN&#A95BE8&lA&#AB64EF&lG&#AE6CF7&lE&#B075FF&lR &#B075FFName" },
-    { "id": "supervisor", "group": "highranks", "label": "SUPERVISOR", "code": "&#0089b0&lS&#0090b7&lU&#0097be&lP&#009ec6&lE&#00a5cd&lR&#00acd4&lV&#00b3dc&lI&#00bae3&lS&#00c1ea&lO&#00c8f2&lR &#00c8f2Name" },
-    { "id": "headadmin", "group": "admins", "label": "HeadAdmin", "code": "&#3b444b&lH&7-&#cc0605&lADMIN &#cc0605Name" },
-    { "id": "sradmin", "group": "admins", "label": "SrAdmin", "code": "&#ffff00&lSR&7-&#cc0605&lADMIN &#cc0605Name" },
-    { "id": "admin", "group": "admins", "label": "Admin", "code": "&#cc0605&lADMIN &#cc0605Name" },
-    { "id": "jradmin", "group": "admins", "label": "JrAdmin", "code": "&#f2f3f4&lJR&7-&#cc0605&lADMIN &#cc0605Name" },
-    { "id": "headmod", "group": "mods", "label": "HeadMod", "code": "&b&lH&7-&#30d5c8&lMOD &fName" },
-    { "id": "srmod", "group": "mods", "label": "SrMod", "code": "&#f2f3f4&lSR&7-&#30d5c8&lMOD &fName" },
-    { "id": "mod4", "group": "mods", "label": "Mod4", "code": "&#30d5c8&lMOD 4 &fName" },
-    { "id": "mod3", "group": "mods", "label": "Mod3", "code": "&#30d5c8&lMOD 3 &fName" },
-    { "id": "mod2", "group": "mods", "label": "Mod2", "code": "&#30d5c8&lMOD 2 &fName" },
-    { "id": "mod1", "group": "mods", "label": "Mod1", "code": "&#30d5c8&lMOD 1 &fName" },
-    { "id": "betamod", "group": "mods", "label": "BetaMod", "code": "&#c2c2c2&lB&7-&#30d5c8&lMOD &fName" },
-    { "id": "headhelper", "group": "helpers", "label": "HeadHelper", "code": "&#ff3e18&lH&7-&#37ff00&lHELPER &fName" },
-    { "id": "srhelper", "group": "helpers", "label": "SrHelper", "code": "&#fbff00&lSR&7-&#37ff00&lHELPER &fName" },
-    { "id": "helper4", "group": "helpers", "label": "Helper4", "code": "&#37ff00&lHELPER 4 &fName" },
-    { "id": "helper3", "group": "helpers", "label": "Helper3", "code": "&#37ff00&lHELPER 3 &fName" },
-    { "id": "helper2", "group": "helpers", "label": "Helper2", "code": "&#37ff00&lHELPER 2 &fName" },
-    { "id": "helper1", "group": "helpers", "label": "Helper1", "code": "&#37ff00&lHELPER 1 &fName" },
-    { "id": "betahelper", "group": "helpers", "label": "BetaHelper", "code": "&#c2c2c2&lB&7-&#37ff00&lHELPER &fName" },
-    { "id": "surena", "group": "member", "label": "Surena", "code": "&#ff9900&lSURENA &7Name" }
+    {
+      "id": "owner",
+      "group": "highranks",
+      "label": "Owner",
+      "code": "&#5A009B&lO&#6800B3&lW&#7600CB&lN&#8300E2&lE&#9100FA&lR &#9100FAName"
+    },
+    {
+      "id": "techleader",
+      "group": "highranks",
+      "label": "TechLeader",
+      "code": "&#2B4AFF&lT&#2759FF&lE&#2268FF&lC&#1E77FF&lH&7-&#1695FF&lL&#11A4FF&lE&#0DB3FF&lA&#09C2FF&lD&#04D1FF&lE&#00E0FF&lR &#00E0FFName"
+    },
+    {
+      "id": "director",
+      "group": "highranks",
+      "label": "Director",
+      "code": "&#000977&lD&#000c8a&lI&#000f9d&lR&#0012b1&lE&#0016c4&lC&#0019d8&lT&#001ceb&lO&#0020ff&lR &#0020ffName"
+    },
+    {
+      "id": "cheif",
+      "group": "highranks",
+      "label": "CHEIF",
+      "code": "&#797000&lC&#8c7f00&lH&#9f8e00&lI&#b29d00&lE&#c6ad00&lF &#c6ad00Name"
+    },
+    {
+      "id": "overseer",
+      "group": "highranks",
+      "label": "OVERSEER",
+      "code": "&#FF3400&lO&#FF4000&lV&#FF4B00&lE&#FF5700&lR&#FF6300&lS&#FF6F00&lE&#FF7A00&lE&#FF8600&lR &#FF8600Name"
+    },
+    {
+      "id": "manager",
+      "group": "highranks",
+      "label": "MANAGER",
+      "code": "&#A141D0&lM&#A44AD8&lA&#A652E0&lN&#A95BE8&lA&#AB64EF&lG&#AE6CF7&lE&#B075FF&lR &#B075FFName"
+    },
+    {
+      "id": "supervisor",
+      "group": "highranks",
+      "label": "SUPERVISOR",
+      "code": "&#0089b0&lS&#0090b7&lU&#0097be&lP&#009ec6&lE&#00a5cd&lR&#00acd4&lV&#00b3dc&lI&#00bae3&lS&#00c1ea&lO&#00c8f2&lR &#00c8f2Name"
+    },
+    {
+      "id": "headadmin",
+      "group": "admins",
+      "label": "HeadAdmin",
+      "code": "&#3b444b&lH&7-&#cc0605&lADMIN &#cc0605Name"
+    },
+    {
+      "id": "sradmin",
+      "group": "admins",
+      "label": "SrAdmin",
+      "code": "&#ffff00&lSR&7-&#cc0605&lADMIN &#cc0605Name"
+    },
+    {
+      "id": "admin",
+      "group": "admins",
+      "label": "Admin",
+      "code": "&#cc0605&lADMIN &#cc0605Name"
+    },
+    {
+      "id": "jradmin",
+      "group": "admins",
+      "label": "JrAdmin",
+      "code": "&#f2f3f4&lJR&7-&#cc0605&lADMIN &#cc0605Name"
+    },
+    {
+      "id": "headmod",
+      "group": "mods",
+      "label": "HeadMod",
+      "code": "&b&lH&7-&#30d5c8&lMOD &fName"
+    },
+    {
+      "id": "srmod",
+      "group": "mods",
+      "label": "SrMod",
+      "code": "&#f2f3f4&lSR&7-&#30d5c8&lMOD &fName"
+    },
+    {
+      "id": "mod4",
+      "group": "mods",
+      "label": "Mod4",
+      "code": "&#30d5c8&lMOD 4 &fName"
+    },
+    {
+      "id": "mod3",
+      "group": "mods",
+      "label": "Mod3",
+      "code": "&#30d5c8&lMOD 3 &fName"
+    },
+    {
+      "id": "mod2",
+      "group": "mods",
+      "label": "Mod2",
+      "code": "&#30d5c8&lMOD 2 &fName"
+    },
+    {
+      "id": "mod1",
+      "group": "mods",
+      "label": "Mod1",
+      "code": "&#30d5c8&lMOD 1 &fName"
+    },
+    {
+      "id": "betamod",
+      "group": "mods",
+      "label": "BetaMod",
+      "code": "&#c2c2c2&lB&7-&#30d5c8&lMOD &fName"
+    },
+    {
+      "id": "headhelper",
+      "group": "helpers",
+      "label": "HeadHelper",
+      "code": "&#ff3e18&lH&7-&#37ff00&lHELPER &fName"
+    },
+    {
+      "id": "srhelper",
+      "group": "helpers",
+      "label": "SrHelper",
+      "code": "&#fbff00&lSR&7-&#37ff00&lHELPER &fName"
+    },
+    {
+      "id": "helper4",
+      "group": "helpers",
+      "label": "Helper4",
+      "code": "&#37ff00&lHELPER 4 &fName"
+    },
+    {
+      "id": "helper3",
+      "group": "helpers",
+      "label": "Helper3",
+      "code": "&#37ff00&lHELPER 3 &fName"
+    },
+    {
+      "id": "helper2",
+      "group": "helpers",
+      "label": "Helper2",
+      "code": "&#37ff00&lHELPER 2 &fName"
+    },
+    {
+      "id": "helper1",
+      "group": "helpers",
+      "label": "Helper1",
+      "code": "&#37ff00&lHELPER 1 &fName"
+    },
+    {
+      "id": "betahelper",
+      "group": "helpers",
+      "label": "BetaHelper",
+      "code": "&#c2c2c2&lB&7-&#37ff00&lHELPER &fName"
+    },
+    {
+      "id": "surena",
+      "group": "member",
+      "label": "Surena",
+      "code": "&#ff9900&lSURENA &7Name"
+    }
   ]
 }

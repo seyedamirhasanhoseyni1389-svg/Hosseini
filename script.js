@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '6'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '7'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -871,6 +871,92 @@
       }
     }
 
+    /* ---- IRMC Staff's: auto-sliding team carousel (one card every 3s) ---- */
+    var STAFF_ROLE_COLORS = {
+      'Owner': '#A259FF', 'Tech Leader': '#22D3EE', 'Manager': '#C85CFF',
+      'Senior Admin': '#FF6B6B', 'Head Helper': '#FFA3A3', 'Admin': '#FF4545',
+      'Junior Admin': '#FF7B7B', 'Head Mod': '#30D5C8', 'T Dev': '#FF9E2C',
+      'Jr Dev': '#FFC933', 'Mod': '#30D5C8', 'Helper': '#3EE84E',
+      'Head Builder': '#F5A623', 'Head Media': '#EC4899'
+    };
+    function staffRgba(hex, a) {
+      var v = parseInt(hex.slice(1), 16);
+      return 'rgba(' + ((v >> 16) & 255) + ',' + ((v >> 8) & 255) + ',' + (v & 255) + ',' + a + ')';
+    }
+    function initStaff() {
+      var track = $('#staff-track');
+      if (!track || !window.VOID_STAFF || !window.VOID_STAFF.length) return;
+      var box = $('#staff-carousel');
+      if (!box) return;
+      var staff = window.VOID_STAFF;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function cardFor(m) {
+        var card = document.createElement('div');
+        card.className = 'staff-card glass';
+        var color = m.c || '#A855F7';
+        var av = document.createElement('div');
+        av.className = 'staff-avatar' + (m.a ? '' : ' no-img');
+        av.style.borderColor = staffRgba(color, 0.55);
+        av.style.boxShadow = '0 0 14px ' + staffRgba(color, 0.30);
+        if (m.a) {
+          var img = document.createElement('img');
+          img.src = m.a; img.alt = m.n; img.loading = 'lazy'; img.width = 96; img.height = 96;
+          img.addEventListener('error', function () { img.remove(); av.classList.add('no-img'); });
+          av.appendChild(img);
+        }
+        var letter = document.createElement('span');
+        letter.textContent = m.n.charAt(0);
+        letter.style.color = color;
+        letter.style.background = staffRgba(color, 0.14);
+        av.appendChild(letter);
+        var info = document.createElement('div');
+        info.className = 'staff-info';
+        var name = document.createElement('b');
+        name.className = 'staff-name';
+        name.textContent = m.n;
+        var roles = document.createElement('div');
+        roles.className = 'staff-roles';
+        String(m.r).split('·').forEach(function (role) {
+          var s = document.createElement('span');
+          s.textContent = role.trim();
+          s.style.color = STAFF_ROLE_COLORS[role.trim()] || color;
+          roles.appendChild(s);
+        });
+        info.appendChild(name);
+        info.appendChild(roles);
+        card.appendChild(av);
+        card.appendChild(info);
+        return card;
+      }
+      track.innerHTML = '';
+      staff.forEach(function (m) { track.appendChild(cardFor(m)); });
+      if (reduce) return;
+      staff.forEach(function (m) { track.appendChild(cardFor(m)); });
+      var idx = 0, timer = null;
+      function step() {
+        var card = track.children[0];
+        if (!card) return;
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 14;
+        idx++;
+        track.style.transform = 'translateX(' + (-idx * (card.getBoundingClientRect().width + gap)) + 'px)';
+        if (idx >= staff.length) {
+          setTimeout(function () {
+            track.style.transition = 'none';
+            track.style.transform = 'translateX(0)';
+            void track.offsetWidth;
+            track.style.transition = '';
+            idx = 0;
+          }, 620);
+        }
+      }
+      function play() { if (!timer) timer = setInterval(step, 3000); }
+      function pause() { clearInterval(timer); timer = null; }
+      box.addEventListener('mouseenter', pause);
+      box.addEventListener('mouseleave', play);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else play(); });
+      play();
+    }
+
     /* ---- mobile navigation (hamburger) ---- */
     function initNav() {
       var btn = $('#nav-toggle'), menu = $('#nav-menu');
@@ -973,7 +1059,7 @@
       $('#theme-toggle').addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
       initTilt();
       var page = document.body.getAttribute('data-page');
-      if (page === 'home') initHome();
+      if (page === 'home') { initHome(); initStaff(); }
       if (page === 'fonts') initFonts();
       if (page === 'minecraft') initMinecraft();
       if (page === 'ranks') initRanks();

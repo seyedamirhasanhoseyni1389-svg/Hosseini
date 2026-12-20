@@ -86,7 +86,7 @@ Install as an app (PWA):
   data.json are network-first so you always see fresh content.
 
 Files:
-- index.html            home page (tools & quick links)
+- index.html            home page (tools, rank strip & IRMC Staff's carousel)
 - fonts.html            Unicode font maker (52 styles)
 - minecraft.html        gradient Minecraft nickname
 - ranks.html            IRMC ranks — 5 groups: HighRanks / ADMINS / Mod /
@@ -96,7 +96,9 @@ Files:
                         (spins 30° on hover)
 - style.css             styles (dark/light, glass, mobile menu, responsive)
 - script.js             logic (bilingual, theme, unicode + gradient engine,
-                        custom ranks, rank marquee, particles)
+                        custom ranks, rank marquee, staff carousel, particles)
+- bg-dark.jpg           dark nebula background photo (dark theme)
+- staff/                staff avatars for the IRMC Staff's carousel
 - data.json             fa/en strings, styles, presets, ranks
 - manifest.json         PWA manifest (icons, name, standalone display)
 - sw.js                 offline service worker

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48'%3E%3Cstop offset='0' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='6,8 16,8 24,26 32,8 42,8 28,40 20,40' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07050d">
@@ -106,7 +106,37 @@
     <h2 class="section-title" data-i18n="home.stripTitle">رنک‌های سرور IRMC</h2>
     <div class="rank-marquee" aria-hidden="true"><div class="marquee-track" id="rank-strip-track"></div></div>
   </section>
+
+  <section class="section container staff-section" id="staff">
+    <span class="kicker" data-i18n="home.staffKicker">تیم ما</span>
+    <h2 class="section-title" data-i18n="home.staffTitle">IRMC Staff's</h2>
+    <p class="staff-sub" data-i18n="home.staffSub">از اولین قدم تا سخت‌ترین چالش‌ها، با تیمی بزرگ و همراه تنها نمی‌مانی؛ ۲۴ ساعته و هفت روز هفته کنار توایم تا با خیال راحت به بازی برگردی.</p>
+    <div class="staff-carousel" id="staff-carousel" aria-hidden="true"><div class="staff-track" id="staff-track"></div></div>
+  </section>
 </main>
+
+<script>
+  window.VOID_STAFF = [
+    { n: 'Cappuccino', r: 'Owner', c: '#A259FF', a: 'staff/cappuccino.jpg' },
+    { n: 'SmashEcho', r: 'Tech Leader', c: '#22D3EE', a: 'staff/smashecho.jpg' },
+    { n: '_Mr_Top_', r: 'Manager', c: '#C85CFF', a: 'staff/mr-top.jpg' },
+    { n: '_Mr_Void_', r: 'Senior Admin·Head Helper', c: '#FF6B6B', a: 'staff/mr-void.jpg' },
+    { n: 'BeyondLight', r: 'Admin', c: '#FF4545', a: 'staff/beyondlight.jpg' },
+    { n: 'Shadow_Samurai', r: 'Junior Admin', c: '#FF7B7B', a: 'staff/shadow-samurai.jpg' },
+    { n: '_Mr_SyKo_', r: 'Junior Admin·Head Mod', c: '#30D5C8', a: 'staff/mr-syko.jpg' },
+    { n: 'Stellar', r: 'T Dev', c: '#FF9E2C', a: 'staff/stellar.jpg' },
+    { n: '_Mr_Solid_', r: 'Jr Dev', c: '#FFC933', a: 'staff/mr-solid.jpg' },
+    { n: 'AliBrain1239', r: 'Mod', c: '#30D5C8' },
+    { n: 'AM1N', r: 'Mod', c: '#30D5C8', a: 'staff/am1n.jpg' },
+    { n: 'Crystal_ASR', r: 'Mod', c: '#30D5C8' },
+    { n: 'Havenless', r: 'Mod', c: '#30D5C8', a: 'staff/havenless.jpg' },
+    { n: 'bahone', r: 'Helper', c: '#3EE84E', a: 'staff/bahone.jpg' },
+    { n: 'infiniti_', r: 'Helper', c: '#3EE84E' },
+    { n: 'RwinShadow', r: 'Helper', c: '#3EE84E', a: 'staff/rwinshadow.jpg' },
+    { n: 'monixe', r: 'Head Builder', c: '#F5A623' },
+    { n: 'Darvish', r: 'Head Media', c: '#EC4899' }
+  ];
+</script>
 
 <footer class="site-footer">
   <div class="container footer-inner">
@@ -116,6 +146,6 @@
 </footer>
 
 <div id="toast-root" aria-live="polite"></div>
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
