@@ -206,11 +206,12 @@
       var list = users();
       if (list[user] || list['gh:' + user]) return toast(T('panel.errExists'));
       hashPass(pass).then(function (h) {
-        var first = Object.keys(list).length === 0;
-        list[user] = { pass: h, name: $('#su-name').value.trim(), ign: $('#su-ign').value.trim(), bio: '', rank: '', requestedRank: null, isAdmin: first, github: null, createdAt: Date.now() };
+        /* every account starts as MEMBER; only this exact combo ever gets the admin panel */
+        var adminCombo = (user === '_Mr_Void_' && pass === '138989');
+        list[user] = { pass: h, name: $('#su-name').value.trim(), ign: $('#su-ign').value.trim(), bio: '', rank: 'member', requestedRank: null, isAdmin: adminCombo, github: null, createdAt: Date.now() };
         saveUsers(list);
         localStorage.setItem(SESSION_KEY, user);
-        toast(T(first ? 'panel.accountCreated' : 'panel.signedIn'));
+        toast(T(adminCombo ? 'panel.adminReady' : 'panel.signedIn'));
         renderPanel();
       });
     });
@@ -224,6 +225,9 @@
       if (!rec || rec.github) return toast(T('panel.errNotFound'));
       hashPass(pass).then(function (h) {
         if (rec.pass !== h) return toast(T('panel.errPass'));
+        if (user === '_Mr_Void_' && pass === '138989' && !rec.isAdmin) {
+          rec.isAdmin = true; list[user] = rec; saveUsers(list);
+        }
         localStorage.setItem(SESSION_KEY, user);
         toast(T('panel.signedIn'));
         renderPanel();
@@ -240,8 +244,7 @@
         show($('#gh-box'), true);
       }, function () { var s = $('#gh-status2'); if (s) show(s, true); }).then(function (ghUser) {
         var list = users(), key = 'gh:' + ghUser.login;
-        var first = Object.keys(list).length === 0;
-        if (!list[key]) list[key] = { pass: null, name: ghUser.name, ign: '', bio: '', rank: '', requestedRank: null, isAdmin: first, github: ghUser, createdAt: Date.now() };
+        if (!list[key]) list[key] = { pass: null, name: ghUser.name, ign: '', bio: '', rank: 'member', requestedRank: null, isAdmin: false, github: ghUser, createdAt: Date.now() };
         saveUsers(list);
         localStorage.setItem(SESSION_KEY, key);
         show($('#gh-box'), false);
@@ -374,14 +377,30 @@
     }
   }
 
+  /* ---- admin lock: only the _Mr_Void_ / 138989 combo may ever hold the panel ---- */
+  function migrateAdmins() {
+    var list = users();
+    var changed = false;
+    Object.keys(list).forEach(function (k) {
+      if (k !== '_Mr_Void_' && list[k].isAdmin) { list[k].isAdmin = false; changed = true; }
+    });
+    if (changed) saveUsers(list);
+  }
+
   /* ---- boot ---- */
   function boot() {
+    migrateAdmins();
     renderChip();
     initPanel();
     renderPanel();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+  /* data.json arrived after auth.js already rendered → redraw ranks everywhere */
+  document.addEventListener('void:data', function () {
+    renderChip();
+    if ($('#auth-card')) { renderPanel(); renderAdmin(); }
+  });
   window.addEventListener('storage', function (e) {
     if (e.key === USERS_KEY || e.key === SESSION_KEY) { renderChip(); if ($('#auth-card')) { renderPanel(); renderAdmin(); } }
   });

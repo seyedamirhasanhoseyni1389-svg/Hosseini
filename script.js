@@ -320,9 +320,9 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '8'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '9'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (data) { DATA = data; init(); })
+      .then(function (data) { DATA = data; window.voidDataLoaded = true; document.dispatchEvent(new Event('void:data')); init(); })
       .catch(function () {
         // ranks.html is fully self-contained (embedded ranks + strings): it still works
         // without data.json — e.g. when opened via file:// or with a broken upload.
@@ -888,6 +888,8 @@
       setTimeout(setMarqueeHalf, 400);
       setTimeout(setMarqueeHalf, 1500);
       window.addEventListener('resize', setMarqueeHalf);
+      var ipBtn = $('#copy-ts-ip');
+      if (ipBtn) ipBtn.addEventListener('click', function () { copyText('light-ts70.ir', t('toast.copied')); });
     }
 
     /* ---- IRMC Staff's: auto-sliding team carousel (one card every 3s) ---- */

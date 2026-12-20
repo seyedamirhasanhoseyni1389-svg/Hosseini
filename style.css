@@ -559,6 +559,22 @@ body::before {
 .hidden { display: none !important; }
 .note-mini { color: var(--muted); font-size: 0.82rem; line-height: 1.8; }
 
+/* ---------- home: connect (telegram / teamspeak) ---------- */
+.connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 860px; margin: 22px auto 0; }
+.connect-card { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; color: var(--text); transition: all var(--transition); }
+a.connect-card { text-decoration: none; }
+a.connect-card:hover { transform: translateY(-3px); border-color: rgba(34, 165, 228, 0.55); box-shadow: 0 10px 26px rgba(34, 165, 228, 0.18); }
+.connect-icon { width: 50px; height: 50px; flex: none; }
+.connect-link { flex: none; display: grid; place-items: center; }
+.connect-img { width: 56px; height: 56px; object-fit: contain; transition: transform var(--transition); }
+.connect-link:hover .connect-img { transform: scale(1.08) rotate(-6deg); }
+.connect-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.connect-info b { font-size: 1.02rem; }
+.ip-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ip-chip { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; direction: ltr; background: rgba(168, 85, 247, 0.1); border: 1px solid var(--card-border); padding: 4px 12px; border-radius: 9px; user-select: all; }
+.connect-go { color: var(--muted); font-size: 1.2rem; flex: none; }
+@media (max-width: 720px) { .connect-grid { grid-template-columns: 1fr; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 920px) {
   .mc-layout { grid-template-columns: 1fr; }
