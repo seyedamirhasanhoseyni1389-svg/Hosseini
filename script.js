@@ -320,7 +320,7 @@
     function $(s, r) { return (r || document).querySelector(s); }
     function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    fetch('data.json?v=' + (window.VOID_VERSION || '2'), { cache: 'no-cache' })
+    fetch('data.json?v=' + (window.VOID_VERSION || '3'), { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { DATA = data; init(); })
       .catch(function () {
@@ -726,14 +726,25 @@
       });
       renderRanks();
     }
+    var RANK_SECTIONS = [
+      { key: 'highranks', sel: '#ranks-highranks' },
+      { key: 'admins', sel: '#ranks-admins' },
+      { key: 'mods', sel: '#ranks-mods' },
+      { key: 'helpers', sel: '#ranks-helpers' },
+      { key: 'member', sel: '#ranks-member' }
+    ];
     function renderRanks() {
       var nameIn = $('#rank-name');
-      var grids = { staff: $('#ranks-staff'), member: $('#ranks-member') };
-      if (!nameIn || !grids.staff || !grids.member) return;
+      if (!nameIn) return;
+      var grids = {}, ready = true;
+      RANK_SECTIONS.forEach(function (s) {
+        grids[s.key] = $(s.sel);
+        if (!grids[s.key]) ready = false;
+      });
+      if (!ready) return;
       var uname = nameIn.value.trim();
       var list = ranksSource();
-      grids.staff.innerHTML = '';
-      grids.member.innerHTML = '';
+      RANK_SECTIONS.forEach(function (s) { grids[s.key].innerHTML = ''; });
       var copyAll = $('#copy-all-ranks');
       if (copyAll) copyAll.disabled = !list.length;
       list.forEach(function (r) {
@@ -754,16 +765,36 @@
         card.querySelector('.rank-code').textContent = code;
         // each button closes over ITS OWN rank's code — copy always matches the clicked card
         btn.addEventListener('click', function () { copyText(code, r.label + ' \u2014 ' + t('toast.copied')); });
-        (grids[r.group] || grids.staff).appendChild(card);
+        (grids[r.group] || grids.highranks).appendChild(card);
       });
       if (!list.length) {
         var empty = document.createElement('div');
         empty.className = 'no-results';
         empty.textContent = t('ranksPage.empty');
-        grids.staff.appendChild(empty);
+        grids.highranks.appendChild(empty);
       }
       var countEl = $('#rank-count');
       if (countEl) countEl.textContent = t('ranksPage.countText').replace('{n}', String(list.length));
+    }
+
+    /* ---- mobile navigation (hamburger) ---- */
+    function initNav() {
+      var btn = $('#nav-toggle'), menu = $('#nav-menu');
+      if (!btn || !menu) return;
+      function close() {
+        document.body.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function () {
+        var open = !document.body.classList.contains('nav-open');
+        document.body.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      $$('a', menu).forEach(function (a) { a.addEventListener('click', close); });
+      document.addEventListener('click', function (e) {
+        if (document.body.classList.contains('nav-open') && !(e.target.closest && e.target.closest('.site-header'))) close();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     }
 
     /* ---- init ---- */
@@ -771,6 +802,7 @@
       document.documentElement.setAttribute('data-theme', theme);
       applyI18n();
       refreshThemeBtn();
+      initNav();
       $('#lang-toggle').addEventListener('click', function () { setLang(lang === 'fa' ? 'en' : 'fa'); });
       $('#theme-toggle').addEventListener('click', function () { setTheme(theme === 'dark' ? 'light' : 'dark'); });
       initTilt();
@@ -787,6 +819,12 @@
       var box = btn.getAttribute('data-target') === 'colors' ? $('#out-colors') : $('#out-full');
       if (box && box.textContent) copyText(box.textContent, t('toast.copied'));
     });
+
+    /* PWA: offline support (https, localhost) — iOS installs via "Add to Home Screen" */
+    if ('serviceWorker' in navigator &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) { /* ignore */ }
+    }
 
   } else if (typeof module !== 'undefined' && module.exports) {
     module.exports = CORE;
